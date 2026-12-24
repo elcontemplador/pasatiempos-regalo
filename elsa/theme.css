@@ -1,0 +1,267 @@
+@font-face{font-family:Cancha;src:url('./art/BarlowCondensed-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{--ink:#172f42;--blue:#174f58;--accent:#22666a;--yellow:#ffbd63;--muted:#495f67;--pale:#e2f1e9;--line:#cbd8d4;--page:#f7f5ee;--paper:#fff;--radius:15px}
+body{background:var(--page);color:var(--ink)}
+.birthday-stripe{display:none}
+body .shell{max-width:1340px;margin:auto;padding:20px clamp(16px,3vw,42px) 0}
+body .masthead{padding:0;display:flex;align-items:center;justify-content:space-between;margin:0 0 18px;border:0;border-radius:20px;overflow:hidden;background:#fff5dc;position:relative;box-shadow:inset 1px 1px #e8dfc7}
+.masthead>div{padding-left:4%;position:relative;z-index:1;white-space:nowrap}
+.masthead img{width:63%;height:auto;display:block;flex:none;align-self:flex-end;margin-left:-12%}
+body .masthead h1{font:700 clamp(1.05rem,2.1vw,1.88rem)/1.2 system-ui,sans-serif;letter-spacing:-.05em;color:var(--ink)}
+body .masthead h1 strong{display:block;color:#b13c23;font:italic 700 clamp(3rem,7.7vw,6.6rem)/1 Georgia,serif;letter-spacing:-.055em}
+.personal-dedication{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:3px 14px 5px 19px;margin:0 0 20px;line-height:1.55;font:italic 1.07rem/1.53 Georgia,serif;border-left:3px solid #da653c;color:#344d54}
+.personal-dedication p{display:inline}
+.personal-dedication p+p{font-weight:bold;margin-left:.65em;color:var(--ink)}
+#close-personal-welcome{background:transparent;min-width:44px;height:44px;border:0;font:1.6rem/1 system-ui;border-radius:50%}
+#close-personal-welcome:hover{background:#e8e4d8}
+#game-menu{gap:7px;min-width:0;margin:0;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+#game-menu .game-tab{display:flex;gap:13px;align-items:center;text-align:left;justify-content:flex-start;background:#fffdfa;border:1px solid #dddcd2;box-shadow:none;padding:10px 15px;min-height:53px;grid-column:auto;border-radius:12px;line-height:1.12;font-size:1.01rem;font-weight:650;color:var(--ink)}
+#game-menu .game-tab small{display:none}
+#game-menu .game-tab svg.glyph{width:25px;height:25px;color:#22636a;stroke-width:1.7;flex:none}
+#game-menu .game-tab:is(:hover,:focus-visible){border-color:#227471;background:#e6f4ec}
+#game-menu .game-tab.active{background:#193749;color:white;border-color:#193749}
+#game-menu .game-tab.active .glyph{color:#ffb164}
+#game-menu .game-tab.active:after{content:'';margin-left:auto;border:solid #fff;border-width:2px 2px 0 0;width:7px;height:7px;transform:rotate(45deg)}
+#main{min-width:0}
+.shell .comfort-tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 16px;justify-content:center}
+.comfort-tools button{border:1px solid var(--line);border-radius:11px;background:transparent;color:var(--ink);padding:10px}
+.comfort-tools button[aria-pressed=true]{background:var(--blue);color:white}
+.shell .word-grid{border-color:var(--line);background:#dce6e0}
+body :is(button,a,select,[tabindex]):focus-visible{outline:3px solid #bd451a;outline-offset:3px}
+#puzzle-view .puzzle-surface{max-width:min(580px,calc(62vh * var(--ratio,1.33)))}
+#main .play-heading h2{color:var(--ink)}
+[hidden]{display:none!important}
+@media(min-width:1150px){
+ body .shell{display:grid;grid-template-columns:clamp(218px,18vw,246px) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:23px;align-items:start}
+ .shell>header,.shell>aside,.shell>.app-status,.shell>footer{grid-column:1/-1}
+ .shell>header{grid-row:1}.shell>aside{grid-row:2}
+ .shell #game-menu{grid-column:1;grid-row:3;grid-template-columns:1fr}
+ .shell .comfort-tools{grid-column:1;grid-row:4;justify-content:space-between}
+ .shell .comfort-tools .comfort-button{font-size:.875rem;flex:1;min-height:44px;padding:7px 3px}
+ .shell .comfort-tools span{display:none}
+ #main{grid-column:2;grid-row:3/6}
+ .shell .words-layout,.shell .quiz-layout,.shell .puzzle-layout{grid-template-columns:minmax(173px,22%) minmax(0,1fr);gap:16px}
+}
+.tactic{display:grid;grid-template-columns:1.45fr 1fr;isolation:isolate;border-radius:18px;overflow:hidden;box-shadow:0 2px 5px #1638470c,0 0 0 1px #d8ded8;background:#fffefa}
+.chalk{min-width:0;background:#163747;color:white;padding:19px;display:grid;align-content:center;gap:15px}
+.gamebar,.eyeline,.key{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.gamebar{font:700 1.2rem/1.1 Cancha,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#play-count{color:#ffcb83}
+.key{justify-content:space-around;font-size:.88rem;font-weight:550}
+.key span{display:flex;align-items:center;gap:5px}
+.key i,.key b{display:grid;place-items:center;min-width:22px;height:22px;border:1px solid white;border-radius:50%;font:bold .82rem system-ui;background:#17374a}
+.key i.end{border-color:#ffbf55;color:#ffbf55}
+.key b{background:#ad331f;font-size:1.05rem}
+.hardwood{position:relative;width:100%;margin:auto;aspect-ratio:10/9;container-type:inline-size;user-select:none;isolation:isolate}
+.floor{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:9px}
+.tactic [data-player],.defender,.game-ball{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;aspect-ratio:1;min-width:0;min-height:0}
+.tactic [data-player]{width:12.3%;font:700 6cqw/1 Cancha,sans-serif;background:#13344e;color:white;border:.7cqw solid white;box-shadow:0 .7cqw 0 #081f2ec4,0 1cqw 2cqw #351d1633;touch-action:manipulation}
+.tactic [data-player]::before{content:'';position:absolute;width:max(44px,100%);height:max(44px,100%);border-radius:50%}
+.tactic [data-player="4"]{border-color:#ffca58;box-shadow:0 0 0 .45cqw #172b3b,0 .8cqw 0 #081f2e}
+.tactic [data-player].used{background:#526469;color:#eff4ed}
+.tactic [data-player].owner{background:white;color:#132e41;border-color:#193749}
+.tactic [data-player].hinted,.tactic [data-player][aria-disabled=false]:hover{background:#fff2ae;color:var(--ink);box-shadow:0 0 0 1cqw #e27825}
+.hardwood [data-player]:focus-visible{outline:4px solid #131f2c;outline-offset:3px}
+.defender{width:11%;border:.5cqw solid #fff4d3;background:#b43220;color:white;font:700 7cqw/1 system-ui;pointer-events:none;box-shadow:0 .4cqw 0 #772114}
+.game-ball{pointer-events:none;width:7.8%;background:radial-gradient(circle at 105% 30%,transparent 42%,#532315 44% 48%,transparent 50%),radial-gradient(circle at 0% 71%,transparent 30%,#532315 32% 36%,transparent 38%),linear-gradient(26deg,transparent 46%,#532315 47% 52%,transparent 54%),linear-gradient(104deg,#ff9944 46%,#532315 47% 51%,#e96d23 54%);border:.45cqw solid #532315;box-shadow:0 .45cqw .5cqw #27162955;transition:left .23s ease-out,top .23s ease-out}
+.coach{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:clamp(18px,2.2vw,32px)}
+.eyeline{font:700 .8rem/1.3 system-ui;text-transform:uppercase;letter-spacing:.075em;color:#a13c22}
+#play-record{font-weight:600;letter-spacing:0;text-transform:none;color:#486063}
+#pases-title{font:700 clamp(2.3rem,3.55vw,3.55rem)/1 Cancha,sans-serif;color:var(--ink);letter-spacing:-.015em}
+#play-level{width:100%;padding:11px 9px;border:1px solid #aebfbf;border-radius:9px;background:white;font:600 1rem/1.25 system-ui;color:var(--ink);min-height:46px}
+#mission{font-size:1.04rem;line-height:1.53}
+.route-log{display:flex;align-items:center;gap:5px;color:#637c80}
+.route-log b{display:grid;place-items:center;border-radius:50%;border:1px dashed #7a9292;min-width:1.97rem;height:1.97rem;font:700 1.15rem/1 Cancha,sans-serif}
+.route-log .filled{background:#17384b;color:white;border-color:transparent}
+#feedback{font-size:1rem;font-weight:600;line-height:1.4;min-height:2.8em;color:#175e60}
+#coach-keys{display:flex;flex-wrap:wrap;gap:9px}
+.coach button{min-height:46px;border-radius:10px;font:650 .96rem/1.2 system-ui;padding:9px;border:1px solid #a6babb;background:#f7faf6;color:var(--ink)}
+#coach-keys button{flex:1 0 auto}
+.coach #pass-hint,.coach #pass-next{background:#a53a21;color:white;border-color:transparent}
+.coach #pass-hint:hover,.coach #pass-next:hover{background:#882c15}
+.coach #pass-retry{border:none;background:none;align-self:center;text-decoration:underline;text-underline-offset:3px}
+.coach button:disabled{opacity:.59}
+.scored #feedback{color:#0a6843}
+@media(max-width:960px){
+ body .shell{padding:12px 12px 0}
+ .mobile-nav{background:#163747;color:white}.mobile-nav #mobile-game-label{color:white}#mobile-games{background:white;color:var(--ink)}
+ #game-menu .game-tab{font-size:.95rem;min-height:54px;padding:8px;gap:8px}
+ #game-menu .game-tab.active:after{display:none}
+ .coach{gap:12px}.chalk{padding:12px}
+ .tactic{grid-template-columns:1.2fr 1fr}
+}
+@media(max-width:700px) and (orientation:portrait),(max-width:559px){
+ body .masthead{margin-bottom:13px;border-radius:14px;min-height:122px}
+ body .masthead h1{font-size:.9rem;white-space:normal;max-width:8.7em;line-height:1.05}
+ body .masthead h1 strong{font-size:3.55rem}
+ .masthead img{position:absolute;bottom:0;right:-8%;width:92%;height:auto}.masthead>div{max-width:39%}
+ .personal-dedication{font-size:.96rem;align-items:flex-start;padding:0 0 0 11px;gap:4px;margin-bottom:12px}
+ .personal-dedication p+p{display:block;margin-left:0}
+ #game-menu .game-tab{flex-direction:column;justify-content:center;text-align:center;min-height:75px;padding:8px 3px;gap:6px;font-size:.87rem}
+ #game-menu .game-tab svg.glyph{width:24px;height:24px}
+ .comfort-tools button{font-size:.9rem;flex:auto;min-height:44px}
+ .shell .comfort-tools{margin:8px 0 12px}
+ .tactic{display:flex;flex-direction:column;border-radius:13px}
+ .coach{display:contents}
+ .eyeline{order:1;padding:13px 15px 0}
+ #pases-title{order:2;font-size:2rem;margin:4px 15px}
+ #mission{order:3;font-size:.93rem;line-height:1.4;margin:0 15px 10px}
+ .chalk{order:4;gap:9px;padding:10px}
+ .chalk>*{width:100%;max-width:min(430px,max(252px,47dvh));margin:auto}
+ .gamebar{font-size:1rem}
+ .key{font-size:.78rem}
+ .key i,.key b{min-width:18px;height:18px}
+ #feedback{order:5;font-size:.92rem;padding:10px 12px 0;min-height:3.4em}
+ #coach-keys,#pass-next{order:6;margin:4px 12px}
+ .route-log{order:7;justify-content:center;margin:10px 0}
+
+ .coach #pass-retry{order:9;margin:6px auto}
+}
+@media(max-width:960px) and (orientation:landscape) and (max-height:510px) and (min-width:560px){
+ .tactic{grid-template-columns:1fr 1fr}.eyeline,.route-log,.key{display:none}
+ .coach{padding:6px 12px;gap:5px}
+ .chalk{padding:6px;gap:5px}
+ .hardwood{max-width:calc((100dvh - 134px) / .9)}
+ #mission,#feedback{font-size:.87rem;line-height:1.25}
+ #pases-title{font-size:1.65rem}
+ .coach button,#play-level{min-height:40px;padding:6px;font-size:.87rem}
+}
+@media(max-width:365px){body .shell{padding-inline:8px}#game-menu .game-tab{font-size:.8rem}body .masthead h1 strong{font-size:3rem}.route-log{gap:3px}}
+@media(max-width:620px){.large-text #game-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.large-text #game-menu .game-tab:last-child{grid-column:1/-1}}
+
+#pases-view .key i,#pases-view .key b{line-height:1;font-size:13px}
+#pases-view .key b{font-size:15px}
+.large-text .masthead h1 strong{font-size:clamp(2.5rem,14vw,5rem)}
+@media(max-height:680px) and (orientation:portrait){
+ .eyeline{display:none}
+ #pases-title{margin:8px 12px 3px;font-size:1.55rem}
+ #mission{font-size:.875rem;line-height:1.28;margin:0 12px 7px}
+ .chalk{gap:5px;padding-block:6px}
+ .chalk>*{max-width:min(100%,45.5dvh)}
+ #feedback{padding:7px 10px 0;font-size:.88rem;min-height:3em}
+ #coach-keys{gap:6px}
+ .coach button{font-size:.9rem;padding-inline:6px}
+}
+@media(min-width:1150px) and (max-height:870px){
+ body .masthead{max-height:175px}
+ .masthead img{max-height:175px;width:auto;max-width:65%}
+ body .masthead h1 strong{font-size:5rem}
+ .chalk .hardwood{max-width:460px}
+}
+#main .theme-button.active{background:#e2f1e9;color:#164851;border-color:#76a29b}
+#main .theme-button.active small{color:#2b5b54}
+#main .quiz-answer:not(:disabled){border-color:#9bb8b6}
+
+/* El selector y el tanteo viajan con la pista. */
+.gamebar{flex-wrap:nowrap;letter-spacing:.025em;white-space:nowrap;min-width:0}
+.gamebar #play-level{order:0;flex:1;min-width:0;width:0;margin:0;background:#23485a;color:white;border:1px solid #87acae;min-height:44px;padding:8px 4px;font-size:1rem}
+.gamebar #play-level{
+ appearance:none;-webkit-appearance:none;background-color:#23485a;
+ color:white;-webkit-text-fill-color:white;opacity:1;padding-right:24px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 6px center;background-size:14px;
+}
+.gamebar #play-level :is(option,optgroup){background:white;color:#163747;-webkit-text-fill-color:currentColor}
+@media(forced-colors:active){.gamebar #play-level{appearance:auto;background-image:none;-webkit-text-fill-color:currentColor}}
+.gamebar #play-level:focus-visible{outline:3px solid #ffca58;outline-offset:1px}
+.chalk{grid-template-columns:minmax(0,1fr)}
+#play-count{font-variant-numeric:tabular-nums}
+.tactic:not(.scored) :is(.owner,.game-ball){pointer-events:auto;touch-action:none;cursor:grab}
+.hardwood .aim{stroke:white;stroke-width:1.2;stroke-dasharray:2 1;stroke-linecap:round}
+.tactic [data-player].target{outline:1.1cqw solid #fa5;outline-offset:.45cqw}
+@media(prefers-reduced-motion:reduce){.game-ball{transition:none}}
+@media(max-width:365px){
+ .gamebar #play-level{font-size:.875rem}
+ .large-text .gamebar{font-size:.86rem}
+ .large-text #coach-keys button{min-width:0;flex:1 1 0}
+}
+@media(max-width:960px) and (orientation:landscape) and (max-height:510px) and (min-width:560px){
+ .gamebar{font-size:1rem}
+ .gamebar #play-level{font-size:.87rem}
+ .coach #pass-retry{min-height:36px}
+ #coach-keys{gap:4px}
+ #coach-keys button{min-width:0;flex:1}
+}
+@media(min-width:1150px){
+ .shell>.app-status{grid-row:6}
+ .shell>footer{grid-row:7}
+}
+#chess-zoom-dialog .mobile-board-tip{display:none}
+#word-grid.word-grid-zoomed{width:calc(var(--word-cols,10)*47px);max-width:none;grid-template-columns:repeat(var(--word-cols,10),minmax(0,1fr))}
+@media(max-width:960px){
+ #mobile-game-label{white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+ #word-grid button.hinted{background:#ffdf72;color:#172f42;box-shadow:inset 0 0 0 2px #835615}
+}
+#puzzle-zoom-dialog .puzzle-bottom{max-width:100%;margin-inline:auto}
+@media(max-height:820px){
+ #puzzle-zoom-dialog .puzzle-zoom-tip{display:none}
+ #puzzle-zoom-dialog .game-toolbar{margin:4px 0}
+ #puzzle-zoom-dialog .instruction{padding-bottom:4px;font-size:.86rem}
+ #puzzle-zoom-dialog .puzzle-zoom-heading h2{font-size:1.1rem}
+}
+#puzzle-play .puzzle-bottom{flex-wrap:wrap;gap:8px}
+#puzzle-play .puzzle-bottom button{min-height:44px}
+@media(max-width:480px){#puzzle-progress{flex-basis:100%}#puzzle-play .puzzle-bottom button{flex:auto}}
+
+/* El tablero queda a la izquierda sin solapar la barra del diálogo. */
+@media(orientation:landscape) and (max-height:520px) and (min-width:560px){
+ #puzzle-zoom-dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,26vw,228px);grid-template-rows:auto minmax(0,1fr);gap:6px 12px;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));height:100dvh}
+ #puzzle-zoom-dialog .puzzle-zoom-tip,#puzzle-zoom-dialog .instruction,#puzzle-zoom-dialog .puzzle-zoom-heading h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+ #puzzle-zoom-dialog .puzzle-zoom-heading{grid-column:2;grid-row:1;width:100%;padding-bottom:0}
+ #close-puzzle-zoom{width:100%;min-height:44px}
+ #puzzle-zoom-dialog #puzzle-play{display:grid;grid-column:1/-1;grid-row:1/-1;grid-template-columns:subgrid;grid-template-rows:52px auto auto auto minmax(0,1fr);gap:4px 12px;margin:0;min-height:0}
+ #puzzle-zoom-dialog .puzzle-surface{grid-column:1;grid-row:1/-1;align-self:start;width:100%;margin:0 auto;max-width:calc((100dvh - 18px)*var(--ratio,1.33))}
+ #puzzle-zoom-dialog .game-toolbar{grid-column:2;grid-row:2;margin:0;gap:0;justify-content:center}
+ #puzzle-zoom-dialog .game-toolbar .segmented span{font-size:.875rem;padding:4px 6px}
+ #puzzle-zoom-dialog .puzzle-bottom{grid-column:2;grid-row:3;flex-direction:column;margin:0;gap:4px;text-align:center}
+ #puzzle-zoom-dialog #puzzle-recovery-tools{grid-column:2;grid-row:4;margin:0}
+ #puzzle-zoom-dialog #puzzle-feedback,#puzzle-zoom-dialog #puzzle-win{grid-column:2;grid-row:5;font-size:.88rem;margin:0}
+ #puzzle-zoom-dialog #puzzle-play:has(#puzzle-win:not([hidden])) :is(#puzzle-feedback,.game-toolbar,.puzzle-bottom,#puzzle-recovery-tools){display:none}
+ #puzzle-zoom-dialog #puzzle-play #puzzle-win{grid-row:2/6;align-self:start;padding:6px;gap:6px}
+ #puzzle-zoom-dialog #puzzle-win button{min-height:44px;font-size:.9rem;white-space:normal}
+}
+@media(max-width:430px){
+ .cards-scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .cards-arena .cards-scores>div{flex-wrap:wrap;column-gap:5px;row-gap:2px;min-width:0;padding:6px}
+ .large-text .domino-view-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cards-game .card-readable-suit{font-size:clamp(7px,2.1vw,8px);padding:1px;letter-spacing:0}
+ .large-text .cards-scores strong{font-size:1.2rem}
+}
+@media(max-width:359px){
+ .domino-view-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .large-text #word-list-toggle,.large-text #near-grid{font-size:.8rem;margin-right:2px}
+}
+
+.domino-play .domino-center-note{font:600 .93rem/1.2 system-ui,sans-serif;max-width:210px;width:210px}
+@media(max-width:370px){
+ .large-text .domino-seat strong{font-size:.76rem;line-height:1.2}
+ .large-text .domino-seat{padding-inline:1px}
+ .large-text .domino-play .domino-center-note{font-size:.82rem}
+}
+@media(max-height:520px){#domino-zoom-dialog .domino-center-note{display:none}}
+
+
+@media(orientation:portrait){
+ #puzzle-zoom-dialog .puzzle-bottom{flex-wrap:nowrap;gap:6px;margin-top:3px}
+ #puzzle-zoom-dialog #show-photo{flex-shrink:0;padding-inline:8px}
+ #puzzle-zoom-dialog #puzzle-feedback{min-height:2.5em;margin:4px 0;line-height:1.25}
+ #puzzle-zoom-dialog .instruction{margin:0 auto 4px}
+ #puzzle-zoom-dialog[data-wide] .puzzle-surface{max-width:100%}
+ #puzzle-zoom-dialog .puzzle-zoom-heading{gap:5px}
+ #puzzle-zoom-title{flex:1}
+ #puzzle-zoom-dialog .puzzle-zoom-heading button{padding-inline:7px;min-height:44px}
+}
+@media(orientation:landscape){#fit-photo{display:none}}
+@media(max-height:650px) and (orientation:portrait){
+ #puzzle-zoom-dialog .instruction{display:none}
+ #puzzle-zoom-dialog .puzzle-zoom-heading h2{font-size:.95rem}
+ .large-text #pases-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .large-text #mission{margin:6px 10px}
+ .large-text .chalk>*{max-width:min(100%,43dvh)}
+ .large-text #feedback{font-size:.82rem;min-height:2.6em}
+ .large-text .chalk .key{max-width:100%;font-size:clamp(13px,4.4vw,16px);gap:3px}
+ .large-text .chalk .gamebar{max-width:100%}
+ .large-text .coach #coach-keys{margin-inline:8px}
+ .large-text #coach-keys button{font-size:.84rem;flex:1 0 auto;min-height:44px}
+ .large-text #mission{line-height:1.2}
+}
+
