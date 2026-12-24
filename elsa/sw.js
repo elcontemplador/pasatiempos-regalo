@@ -1,8 +1,10 @@
-const VERSION='22',CACHE='regalo-elsa-vaf800cfe8d05';
-const CORE=['./state-session.js?v=37','./chess.js?v=36','./chess-engine.js?v=35','./chess-ai-worker.js?v=35','./chess-pieces.js?v=36','./chess.css?v=37','./vendor/chess.js?v=1.4.0','./domino-layout.js?v=33','./domino-drag.js?v=34','./domino.js?v=34','./domino-engine.js?v=31','./domino.css?v=37','./share.js?v=22','./recovery.js?v=28','./','./index.html','./style.css?v=37','./app.js?v=37','./engine.js?v=28','./engine.js','./quiz.js?v=37','./quiz-data.js?v=29','./quiz-engine.js?v=22','./storage.js?v=22','./offline.js?v=22','./icons.js?v=22','./icon.svg','./manifest.webmanifest'];
+const VERSION='22',CACHE='regalo-elsa-v1e34b5151c07';
+const CORE=['./state-session.js?v=37','./chess.js?v=36','./chess-engine.js?v=35','./chess-ai-worker.js?v=35','./chess-pieces.js?v=36','./chess.css?v=37','./vendor/chess.js?v=1.4.0','./domino-layout.js?v=33','./domino-drag.js?v=34','./domino.js?v=34','./domino-engine.js?v=31','./domino.css?v=37','./share.js?v=22','./recovery.js?v=28','./','./index.html','./style.css?v=37','./app.js?v=navidad26','./engine.js?v=28','./engine.js','./quiz.js?v=navidad26','./quiz-data.js?v=navidad26','./quiz-engine.js?v=22','./storage.js?v=22','./offline.js?v=22','./icons.js?v=22','./icon.svg','./manifest.webmanifest'];
 const PHOTOS=["./art/blackie.webp","./art/blackie-mini.webp","./art/burgos.webp","./art/burgos-mini.webp","./art/quintanalara.webp","./art/quintanalara-mini.webp","./art/paris.webp","./art/paris-mini.webp","./art/roma.webp","./art/roma-mini.webp","./art/napoles.webp","./art/napoles-mini.webp","./art/norte.webp","./art/norte-mini.webp"];
+CORE.push('./navidad/juegos.js','./navidad/datos.js','./navidad/estilo.css');
+PHOTOS.push(...["./navidad/plaza.jpg","./navidad/plaza.thumb.jpg"]);
 const ASSETS=[...PHOTOS];
-CORE.push('./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png');CORE.push('./theme.css','./special-games.css','./special-games.js','./special-engine.js','./storage.js');
+CORE.push('./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png');CORE.push('./theme.css?v=elsa-navidad26','./special-games.css','./special-games.js','./special-engine.js','./storage.js');
 CORE.push('./art/BarlowCondensed-Bold.ttf','./art/portada.svg','./pass.js','./playbook.js');
 CORE.push('./cards-sprite.webp','./card-deck.js','./card-games.js','./card-games.css','./tute-engine.js','./mus-engine.js');
 const absolute=path=>new URL(path,self.location.href).href;

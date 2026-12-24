@@ -265,3 +265,44 @@ body :is(button,a,select,[tabindex]):focus-visible{outline:3px solid #bd451a;out
  .large-text #mission{line-height:1.2}
 }
 
+
+/* Especial de Navidad, independiente del menú de nueve juegos. */
+#especial-navidad{display:block;width:100%;margin:0 0 12px;border-radius:13px;scroll-margin-top:12px}
+#especial-navidad summary{display:flex;align-items:center;gap:12px;min-height:60px;padding-right:13px;cursor:pointer;background:#163747;color:#fff4dc;font:700 1rem/1.2 system-ui,sans-serif}
+#especial-navidad summary::-webkit-details-marker{display:none}
+#especial-navidad summary:focus-visible{outline:3px solid #ffca58;outline-offset:-4px}
+#especial-navidad summary img{width:78px;height:60px;object-fit:cover;align-self:stretch}
+#especial-navidad summary small{display:block;color:#ffcf80;font:550 .85rem/1.4 system-ui,sans-serif}
+#especial-navidad summary::after{content:"+";margin-left:auto;font:600 1.45rem/1 system-ui}
+#especial-navidad[open] summary::after{content:"−"}
+#especial-navidad .holiday-games button{padding:12px;gap:10px;min-height:56px}
+#especial-navidad .holiday-games svg{width:24px;height:24px}
+@media(min-width:1150px){
+ #especial-navidad{grid-column:1;grid-row:3}
+ .shell #game-menu{grid-row:4}
+ .shell .comfort-tools{grid-row:5}
+ .shell #main{grid-row:3/7}
+ body .shell{grid-template-rows:auto auto auto auto auto 1fr}
+ .shell>.app-status{grid-row:7}
+ .shell>footer{grid-row:8}
+}
+@media(max-width:680px),(min-width:1150px){
+ #especial-navidad .holiday-games{grid-template-columns:1fr}
+}
+@media(max-width:370px),(min-width:1150px){
+ #especial-navidad summary{font-size:.92rem;gap:7px;padding-right:8px}
+ #especial-navidad summary img{width:52px;height:auto;min-height:60px}
+}
+@media(min-width:681px) and (max-width:1149px){
+ #especial-navidad .holiday-games{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#puzzle-zoom-dialog .seasonal-puzzle .puzzle-bottom{flex-wrap:wrap;justify-content:center;gap:6px}
+#puzzle-zoom-dialog .seasonal-puzzle .puzzle-bottom button{padding-inline:7px}
+@media(max-width:480px){
+ .seasonal-puzzle .puzzle-bottom{justify-content:center}
+ .seasonal-puzzle #puzzle-progress{flex-basis:100%;text-align:center}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:560px){
+ #puzzle-zoom-dialog .seasonal-puzzle .puzzle-bottom button{width:100%;min-height:40px;padding-block:4px}
+ #puzzle-zoom-dialog .seasonal-puzzle .puzzle-bottom{gap:2px}
+}
