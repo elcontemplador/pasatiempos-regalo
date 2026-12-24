@@ -1,0 +1,176 @@
+/* El salón de juegos de Sergio. La tipografía y los gráficos se sirven en local. */
+@font-face{font-family:ArcadeTitle;src:url('./art/BarlowCondensed-Bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
+:root{--ink:#221f3e;--blue:#46357d;--accent:#6042a2;--pale:#eeeafa;--yellow:#ffcf6b;--muted:#5e5871;--page:#f4f3fa;--line:#d8d5e5;--paper:#fff;--radius:15px;--dark:#231e41}
+body{background:var(--page);color:var(--ink)}
+.birthday-stripe{display:none}
+.shell{max-width:1392px;padding:22px clamp(14px,3vw,48px) 0}
+body .masthead{
+ display:block;position:relative;isolation:isolate;color:#fff;overflow:hidden;
+ background-color:#211b43;background-image:linear-gradient(90deg,#16142f 1%,#211b43f5 20%,#2c214592 43%,transparent 67%),url('./art/cabecera.png');
+ background-position:center,right 47%;background-size:cover,cover;padding:24px 36px 21px;border-radius:20px;
+ border:1px solid #2f2855;box-shadow:0 4px 0 #342349;margin:0 0 23px
+}
+.masthead .topline{display:flex;align-items:center;gap:12px;font:700 .8125rem/1.1 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#fff0d6}
+.pixel-heart{display:block;width:17px;height:15px;background:#ff797d;clip-path:polygon(0 13%,14% 13%,14% 0,40% 0,40% 13%,60% 13%,60% 0,86% 0,86% 13%,100% 13%,100% 52%,86% 52%,86% 66%,72% 66%,72% 82%,60% 82%,60% 100%,40% 100%,40% 82%,28% 82%,28% 66%,14% 66%,14% 52%,0 52%)}
+body .masthead h1{margin:13px 0 0;color:#fff;font:700 clamp(1.15rem,1.8vw,1.6rem)/1.07 system-ui,sans-serif;letter-spacing:-.03em}
+body .masthead h1 strong{display:block;width:fit-content;margin-left:-2px;font:700 clamp(3.2rem,6.2vw,5.3rem)/.97 ArcadeTitle,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#ffdd85;text-shadow:0 3px 0 #ab415a,0 6px 0 #2a143b}
+.personal-dedication{display:flex;align-items:center;gap:20px;justify-content:space-between;margin:0 0 20px;background:#fff9eb;border:1px solid #ead8af;border-radius:14px;padding:14px 18px;font-size:1rem;line-height:1.55}
+.personal-dedication p{margin:0}.personal-dedication p+p{font-weight:bold;color:#594575}
+#close-personal-welcome{flex:none;min-width:42px;height:42px;font-size:1.6rem;line-height:1;background:transparent;color:var(--ink);border:1px solid #ccbea6;border-radius:10px}
+#game-menu{gap:7px;min-width:0;margin:0;align-content:start}
+#game-menu .game-tab{display:flex;align-items:center;justify-content:flex-start;gap:13px;padding:11px 15px;border-radius:12px;color:#31294e;background:#fff;font-size:1.05rem;text-align:left;line-height:1.16;font-weight:700;border:1px solid var(--line);box-shadow:0 2px 0 #3222510a;min-height:56px;grid-column:auto}
+#game-menu .game-tab .game-glyph{display:block;flex:none;fill:currentColor;padding:5px;width:32px;height:32px;color:#624497;background:#efe9ff;border-radius:8px;shape-rendering:crispEdges}
+#game-menu .game-tab:nth-child(3n+1) svg{background:#ffeadb;color:#a64332}
+#game-menu .game-tab:nth-child(3n+2) svg{background:#dff7f0;color:#186360}
+#game-menu .game-tab:hover{border-color:#756198;background:#fcfaff}
+#game-menu .game-tab small{display:none}
+#game-menu .game-tab.active{background:#312754;color:#fff;border-color:#312754;box-shadow:0 2px 0 #19152d}
+#game-menu .game-tab.active svg{color:#7dffe3;background:#443661}
+#main{min-width:0}
+.shell .comfort-tools{margin:14px 0;gap:8px;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.comfort-tools button{border:1px solid var(--line);border-radius:11px;background:white;color:var(--blue)}
+.comfort-tools button[aria-pressed=true]{background:var(--blue);color:#fff}
+.photo-option img,.puzzle-piece img,#reference-photo,#chosen-photo{image-rendering:pixelated}
+.shell .word-grid{border-color:#dbd4ec;background:#ece8f8}
+#word-grid .letter:not(.found):not(.hint):not(.selected):not([aria-pressed=true]){color:var(--ink)}
+body :is(button,a,select,[tabindex]):focus-visible{outline:3px solid #c24e13;outline-offset:3px}
+#share-friends[hidden],[hidden]{display:none!important}
+@media(min-width:1160px){
+ .shell{display:grid;grid-template-columns:clamp(222px,19vw,268px) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:24px;align-items:start}
+ .shell>header,.shell>aside,.shell>.app-status,.shell>footer{grid-column:1/-1}
+ .shell>header{grid-row:1}.shell>aside{grid-row:2}
+ .shell #game-menu{grid-column:1;grid-row:3;grid-template-columns:1fr}
+ .shell #game-menu .game-tab{min-height:51px;padding:9px 14px}
+ .shell .comfort-tools{grid-column:1;grid-row:4;justify-content:space-between}
+ .shell .comfort-tools .comfort-button{font-size:.875rem;flex:1;padding:7px 5px;line-height:1.1;min-height:42px}
+ .shell .comfort-tools span{display:none}
+ #main{grid-column:2;grid-row:3/6}
+ .shell .words-layout,.shell .quiz-layout,.shell .puzzle-layout{grid-template-columns:minmax(172px,22%) minmax(0,1fr);gap:16px}
+}
+@media(max-width:1159px){
+ #game-menu{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body .masthead{padding:21px 26px;background-position:center,75% 48%}
+}
+@media(max-width:720px){
+ .shell{padding:12px 12px 0}
+ body .masthead{padding:19px 18px 17px;border-radius:16px;margin-bottom:17px;background-image:linear-gradient(90deg,#1c1639fa 0,#211735bd 40%,#23173700 75%),url('./art/cabecera.png');background-position:center,85% 50%}
+ .masthead .topline{font-size:.72rem;gap:7px;letter-spacing:.12em}
+ body .masthead h1{font-size:clamp(.95rem,4vw,1.2rem);margin-top:11px}
+ body .masthead h1 strong{font-size:clamp(2.6rem,12vw,3.8rem)}
+ .personal-dedication{font-size:.94rem;gap:8px;line-height:1.45;align-items:flex-start;padding:12px 9px 12px 13px;margin:0 0 12px}
+ #close-personal-welcome{min-width:36px;height:38px}
+ #game-menu{gap:6px}
+ #game-menu .game-tab,#game-menu .game-tab:last-child{padding:9px 3px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:5px;font-size:clamp(.84rem,3.6vw,1rem);min-height:64px;letter-spacing:-.018em;line-height:1.1}
+ #game-menu .game-tab .game-glyph{padding:4px;width:26px;height:26px;border-radius:5px}
+ .shell .comfort-tools{margin:10px 0;justify-content:center}
+ .shell .comfort-tools button{font-size:.91rem;padding:8px 11px;min-height:42px;flex:auto}
+ .mobile-nav{background:#242043;color:#fff}
+ .mobile-nav #mobile-game-label{color:white}
+ #mobile-games{background:white;color:var(--ink)}
+}
+@media(max-width:355px){.shell{padding:10px 9px 0}.shell .comfort-tools button{font-size:.85rem;padding:6px 5px}}
+@media(max-width:590px){.large-text #game-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.large-text #game-menu .game-tab:last-child{grid-column:1/-1}}
+
+/* Mismo estilo de títulos en los demás juegos, sin alterar los tableros. */
+#main .play-heading h2,#main h2:not(#ruta-title):not(.sr-only):not(.section-label),#gallery-title,#reference-title{
+ font:700 clamp(1.7rem,2.4vw,2.3rem)/1.08 ArcadeTitle,Impact,sans-serif;letter-spacing:0;color:var(--ink)
+}
+#quiz-question{font:650 clamp(1.12rem,1.44vw,1.38rem)/1.32 system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+#main .theme-button.active{background:#eee9ff;border-color:#ad9cdb}
+#quiz-answers button:not(.correct):not(.incorrect){border-color:#b9b1ce}
+#quiz-answers button:enabled:hover{border-color:var(--accent);background:#f7f4ff}
+@media(min-width:1160px){#main .quiz-layout,#main .words-layout{grid-template-columns: minmax(192px,24%) minmax(0,1fr)}}
+
+@media(min-width:1160px){
+ .shell>.app-status{grid-row:6}
+ .shell>footer{grid-row:7}
+}
+#main .section-label:is(#themes-title,#quiz-topics-title,#memory-title){font:700 .88rem/1.35 system-ui,sans-serif;letter-spacing:.045em;color:#544869}
+#chosen-title{font:650 1rem/1.24 system-ui,sans-serif}
+
+/* Especial de Salamanca, disponible sin ocupar otra fila de juegos. */
+#especial-navidad{display:block;color:var(--ink);margin:0 0 12px;border-radius:12px;min-width:0}
+#especial-navidad summary{display:flex;align-items:center;gap:10px;cursor:pointer;background:#2e234b;color:#fff4d8;font:700 1rem/1.16 system-ui,sans-serif;padding-right:10px;min-height:54px}
+#especial-navidad summary::-webkit-details-marker{display:none}
+#especial-navidad summary::after{content:"+";font:600 1.3rem/1 system-ui;margin-left:auto}
+#especial-navidad[open] summary::after{content:"−"}
+#especial-navidad summary:focus-visible{outline:3px solid #ffd45b;outline-offset:-4px}
+#especial-navidad summary img{width:62px;align-self:stretch;height:auto;object-fit:cover}
+#especial-navidad summary small{display:block;font:500 .825rem/1.4 system-ui;color:#b9ffef}
+#especial-navidad .holiday-games{grid-template-columns:1fr}
+#especial-navidad .holiday-games button{padding:10px;gap:10px;font-size:.95rem;min-height:55px}
+#especial-navidad .holiday-games small{font-size:.84rem;margin:2px 0 0}
+#especial-navidad .holiday-games svg{width:24px;height:24px}
+@media(min-width:1160px){
+ #especial-navidad{grid-column:1;grid-row:5}
+ #especial-navidad summary{font-size:.91rem;gap:7px;min-height:64px}
+ #especial-navidad summary img{width:48px}
+}
+@media(min-width:690px) and (max-width:1159px){#especial-navidad .holiday-games{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#puzzle-play.seasonal-puzzle img,#reference-photo[src$="plaza.jpg"],#chosen-photo[src$="plaza.thumb.jpg"]{image-rendering:auto}
+#puzzle-play .puzzle-bottom{flex-wrap:wrap;gap:8px}
+#puzzle-play .puzzle-bottom button{min-height:44px}
+@media(max-width:480px){#puzzle-progress{flex-basis:100%}#puzzle-play .puzzle-bottom button{flex:auto}}
+
+/* El tablero queda a la izquierda sin solapar la barra del diálogo. */
+@media(orientation:landscape) and (max-height:520px) and (min-width:560px){
+ #puzzle-zoom-dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,26vw,228px);grid-template-rows:auto minmax(0,1fr);gap:6px 12px;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));height:100dvh}
+ #puzzle-zoom-dialog .puzzle-zoom-tip,#puzzle-zoom-dialog .instruction,#puzzle-zoom-dialog .puzzle-zoom-heading h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+ #puzzle-zoom-dialog .puzzle-zoom-heading{grid-column:2;grid-row:1;width:100%;padding-bottom:0}
+ #close-puzzle-zoom{width:100%;min-height:44px}
+ #puzzle-zoom-dialog #puzzle-play{display:grid;grid-column:1/-1;grid-row:1/-1;grid-template-columns:subgrid;grid-template-rows:52px auto auto auto minmax(0,1fr);gap:4px 12px;margin:0;min-height:0}
+ #puzzle-zoom-dialog .puzzle-surface{grid-column:1;grid-row:1/-1;align-self:start;width:100%;margin:0 auto;max-width:calc((100dvh - 18px)*var(--picture-ratio,1.33))}
+ #puzzle-zoom-dialog .game-toolbar{grid-column:2;grid-row:2;margin:0;gap:0;justify-content:center}
+ #puzzle-zoom-dialog .game-toolbar .segmented span{font-size:.875rem;padding:4px 6px}
+ #puzzle-zoom-dialog .puzzle-bottom{grid-column:2;grid-row:3;flex-direction:column;margin:0;gap:4px;text-align:center}
+ #puzzle-zoom-dialog #puzzle-recovery-tools{grid-column:2;grid-row:4;margin:0}
+ #puzzle-zoom-dialog #puzzle-feedback,#puzzle-zoom-dialog #puzzle-win{grid-column:2;grid-row:5;font-size:.88rem;margin:0}
+ #puzzle-zoom-dialog #puzzle-play:has(#puzzle-win:not([hidden])) :is(#puzzle-feedback,.game-toolbar,.puzzle-bottom,#puzzle-recovery-tools){display:none}
+ #puzzle-zoom-dialog #puzzle-play #puzzle-win{grid-row:2/6;align-self:start;padding:6px;gap:6px}
+ #puzzle-zoom-dialog #puzzle-win button{min-height:44px;font-size:.9rem;white-space:normal}
+}
+@media(max-width:960px){
+ #near-grid{min-height:44px;align-items:center;text-decoration:underline}
+ #word-list-toggle{width:auto;margin-right:12px}
+ #words-view .word-list-panel:has(#riddle-box:not([hidden])) #near-grid{display:none}
+ #word-list-toggle,#near-grid{font-size:.9rem}
+ .word-list-panel{padding-block:3px}
+ #word-grid.word-grid-zoomed{width:calc(var(--word-cols,10)*47px);max-width:none;grid-template-columns:repeat(var(--word-cols,10),minmax(0,1fr))}
+ #mobile-game-label{white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+ #word-grid button.hinted{background:#ffdf72;color:#251944;box-shadow:inset 0 0 0 2px #835615}
+}
+@media(max-width:430px){
+ .cards-scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .cards-arena .cards-scores>div{flex-wrap:wrap;column-gap:5px;row-gap:2px;min-width:0;padding:6px}
+ .large-text .domino-view-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cards-game .card-readable-suit{font-size:clamp(7px,2.1vw,8px);padding:1px;letter-spacing:0}
+ .large-text .cards-scores strong{font-size:1.2rem}
+}
+@media(max-width:359px){
+ .domino-view-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .large-text #word-list-toggle,.large-text #near-grid{font-size:.8rem;margin-right:2px}
+}
+
+.domino-play .domino-center-note{font:600 .93rem/1.2 system-ui,sans-serif;max-width:210px;width:210px}
+@media(max-width:370px){
+ .large-text .domino-seat strong{font-size:.76rem;line-height:1.2}
+ .large-text .domino-seat{padding-inline:1px}
+ .large-text .domino-play .domino-center-note{font-size:.82rem}
+}
+@media(max-height:520px){#domino-zoom-dialog .domino-center-note{display:none}}
+@media(max-width:960px){#word-list-toggle[aria-expanded=false]+#near-grid{display:none}}
+@media(max-height:740px) and (orientation:portrait){
+ #ruta-view .rt-tip{font-size:.83rem}
+ .rt-panel #rt-directions{font-size:.9rem}
+}
+
+@media(max-width:370px){
+ .large-text #domino-seat-2 strong{font-size:13px;overflow-wrap:normal}
+ .large-text #domino-seat-2{min-width:0}
+}
+@media(max-height:740px) and (orientation:portrait){
+ .rt-board{width:min(100%,390px,max(215px,100dvh - 332px))}
+ .rt-input{margin:8px auto}
+ .rt-stage{gap:7px}
+}
+

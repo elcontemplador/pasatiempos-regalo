@@ -1,0 +1,150 @@
+/* Los tres accesos comparten la tipografía, la paleta y los bordes de cada regalo. */
+.holiday {
+  display:grid; grid-template-columns:minmax(0,27%) minmax(0,1fr);
+  border-radius:var(--radius); border:1px solid var(--line); background:var(--paper);
+  margin:0 0 1.15rem; overflow:hidden; scroll-margin-top:12px;
+}
+.holiday-head {position:relative; isolation:isolate; display:flex; align-items:center; background:#0b2031; padding:1rem 1rem 1rem 35%; min-height:110px}
+.holiday-head img,.holiday-head::after {position:absolute; inset:0; width:100%; height:100%; z-index:-1}
+.holiday-head img {object-fit:cover; object-position:18% 0}
+.holiday-head::after {content:""; background:linear-gradient(90deg,transparent 0%,rgba(0,16,30,.08) 18%,rgba(4,20,30,.87) 37%,#071927e8)}
+.holiday-head h2 {margin:0; font:600 clamp(1.25rem,1.8vw,1.65rem)/1.16 Georgia,serif; color:#fff1d2; text-wrap:balance}
+.holiday-games {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line)}
+.holiday-games button {
+  display:flex; gap:.68rem; align-items:center; border:0; background:var(--paper); color:var(--blue);
+  padding:.85rem 1.1rem; text-align:left; font:inherit; font-weight:700; line-height:1.28;
+}
+.holiday-games button:focus-visible {outline:3px solid var(--blue); outline-offset:-5px}
+.holiday-games button:disabled {opacity:.7; cursor:wait}
+.holiday-games button:hover,.holiday-games button:active {background:var(--pale)}
+.holiday-games small {display:block; font-size:.875rem; font-weight:450; line-height:1.36; color:var(--muted); margin-top:.22rem}
+.holiday-games svg {display:block; width:1.9rem; height:1.9rem; flex:none; fill:none; stroke:currentColor; stroke-width:1.85; stroke-linejoin:round; stroke-linecap:round}
+.season-return {display:inline-flex; align-items:center; min-height:44px; margin:-.4rem 0 .25rem; color:var(--blue); font-size:.95rem; font-weight:650; text-underline-offset:.2em; scroll-margin-top:10px}
+.season-end {margin:.3rem 0 0}
+.seasonal-quiz .season-end {display:flex; justify-content:center}
+#puzzle-zoom-dialog #back-season-puzzle {display:none}
+.seasonal-soup .word-list-panel {background:var(--paper)}
+.seasonal-soup .mobile-board-tip {display:none}
+@media(max-width:680px){
+  .seasonal-puzzle .play-heading p,.seasonal-quiz #quiz-description,.seasonal-quiz #quiz-instruction {display:none}
+  .seasonal-quiz .quiz-progress-line {margin-top:.65rem}
+  .seasonal-quiz #quiz-question {font-size:1.2rem; line-height:1.32}
+  .seasonal-quiz .quiz-answer {min-height:50px; padding:.45rem .6rem}
+  .seasonal-quiz .quiz-answers {gap:.4rem}
+  .seasonal-quiz .quiz-help {gap:.3rem .6rem; margin-bottom:.62rem}
+  .seasonal-quiz .quiz-help p {font-size:.85rem; line-height:1.3; min-width:6.25rem}
+  .seasonal-soup .game-toolbar,.seasonal-puzzle .game-toolbar {margin:.5rem 0}
+  .seasonal-soup .instruction {padding-bottom:.3rem}
+  .seasonal-puzzle .inline-feedback:empty {display:none}
+}
+.seasonal-soup .word-list-panel #word-list-title {font-size:1rem}
+.seasonal-soup .word-list li {overflow-wrap:anywhere}
+.seasonal-puzzle #puzzle-win {scroll-margin-top:10px}
+@media (max-width:1120px) {
+  .holiday {grid-template-columns:1fr}
+  .holiday-head {padding:.6rem 1rem .6rem 8.5rem; min-height:72px; background:var(--blue)}
+  .holiday-head img,.holiday-head::after {width:8rem}
+  .holiday-head::after {background:linear-gradient(90deg,transparent 55%,var(--blue))}
+  .holiday-head h2 {font-size:1.4rem}
+  .holiday-games button {padding:.75rem; gap:.55rem}
+  .holiday-games svg {width:1.65rem; height:1.65rem}
+}
+@media (max-width:680px){
+  .holiday-head {padding-left:6.25rem; min-height:76px}
+  .holiday-head img,.holiday-head::after {width:6rem}
+  .holiday-head h2 {font-size:1.25rem}
+  .holiday-games {grid-template-columns:1fr}
+  .holiday-games button {min-height:54px; padding:.64rem .85rem; gap:.75rem}
+  .holiday-games small {margin-top:.1rem}
+  .holiday-games button::after {content:'›'; margin-left:auto; font:1.4rem Georgia,serif}
+  .holiday-games span {min-width:0}
+}
+/* Sopas. Cada tema guarda un tablero por dificultad. */
+#soup-choice {display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-bottom:.55rem}
+#christmas-soup {border:1px solid var(--muted); border-radius:9px; background:white; color:var(--ink); min-height:46px; font:inherit; font-weight:600; padding:.45rem; max-width:100%; flex:1 1 11rem; min-width:0}
+.seasonal-soup .game-toolbar {margin:.65rem 0 .5rem}
+.seasonal-soup .word-grid {background:var(--pale); border-color:var(--line)}
+.seasonal-soup .letter:not(.hinted):not(.picked):not(.found) {color:var(--ink)}
+.seasonal-soup .word-list-panel .small-note {display:none}
+#riddle-box {padding:.7rem; background:#fff7e2; border-left:3px solid #c99435; border-radius:6px; color:#254035}
+#soup-riddles[aria-expanded=true] {background:var(--blue); color:white}
+#riddle-length {color:#625633; font-weight:500; white-space:nowrap; font-size:.9em}
+#riddle-box h3 {margin:0 0 .25rem; font-size:1rem}
+#riddle-text {font:1.1rem/1.45 Georgia,serif; margin:0}
+#riddle-box>div {display:flex; flex-wrap:wrap; align-items:center; margin-top:.4rem; gap:.4rem}
+#riddle-box button {min-height:44px; max-width:100%; white-space:normal; padding:.3rem .4rem}
+#riddle-show {background:white}
+#riddle-next:disabled {display:none}
+
+/* Pista del puzle. La pieza aún se coloca con un toque del jugador. */
+.seasonal-puzzle .puzzle-bottom {flex-wrap:wrap}
+.seasonal-puzzle #puzzle-progress {flex:auto}
+.seasonal-puzzle #show-photo {background:white; border-color:var(--muted); color:var(--blue)}
+.puzzle-piece.destination::before {content:''; position:absolute; inset:1px; border:4px dashed #ffe49a; background:#0b211980; pointer-events:none; z-index:1}
+.puzzle-piece.destination::after {
+  content:'Aquí'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  color:#153d34; background:#ffde86; border-radius:.3rem; padding:.25em .4em;
+  font-weight:750; font-size:min(1rem,4vw); z-index:2; pointer-events:none
+}
+.seasonal-quiz #quiz-progress,.seasonal-quiz #quiz-result {scroll-margin-top:1rem}
+.seasonal-quiz #quiz-next,#retry-round button {scroll-margin-bottom:1rem}
+.seasonal-quiz #quiz-feedback {background:var(--pale)}
+#second-chance {margin-bottom:.55rem}
+#retry-round {text-align:left; border:1px solid var(--line); padding:1rem; border-radius:.75rem; background:var(--paper); margin:.75rem 0; scroll-margin:1rem}
+#retry-round h4 {font:600 1.25rem/1.4 Georgia,serif; margin:.5em 0 .85em}
+#retry-round p {line-height:1.5; margin:.55rem 0}
+#retry-round .quiz-answer {min-height:48px; padding:.65rem 1rem}
+#retry-round :focus-visible {outline:3px solid #995a01; outline-offset:3px}
+@media (max-width:1100px){
+  .seasonal-soup .board-and-list {gap:12px}
+  .seasonal-soup .word-list {gap:1px 9px}
+  .seasonal-soup .word-list li {padding:2px 0; gap:5px}
+}
+@media (min-width:480px) and (max-width:900px){
+  .seasonal-soup .word-list {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .seasonal-soup .word-list-panel {padding:6px 0}
+  .seasonal-soup .word-list-panel h3 {margin:0 0 5px}
+}
+@media (max-width:540px){
+  #soup-choice #christmas-soup {flex:1 1 8rem}
+  #soup-riddles {flex:1 0 auto; padding-inline:.55rem}
+  .seasonal-puzzle #puzzle-progress {flex-basis:100%}
+  .seasonal-puzzle .hint-button {flex:auto}
+  #riddle-box {padding:.5rem}
+  #riddle-box>div {gap:.15rem}
+  #riddle-box button {font-size:.87rem}
+}
+
+/* El tablero de observación tiene nueve áreas táctiles incluso con letra grande. */
+#hunt-dialog {width:min(95vw,700px); max-width:700px; padding:1.15rem;  color:var(--ink)}
+#hunt-dialog h2 {padding-right:44px; margin:0; font-size:1.35rem}
+#hunt-dialog p {line-height:1.4; margin:.6rem 0}
+#hunt-question {font-weight:650; font-size:1.1rem}
+#hunt-scene {position:relative; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); max-width:max(280px,64vh); margin:auto; border-radius:8px; overflow:hidden}
+#hunt-scene img {grid-area:1/1/4/4; width:100%; min-width:0; height:auto; display:block}
+#hunt-scene button {position:relative; background:transparent; border:1px solid #fff9; box-shadow:inset 0 0 0 1px #0005; min-height:0; padding:0}
+#hunt-scene button:nth-of-type(-n+3){grid-row:1}
+#hunt-scene button:nth-of-type(n+4):nth-of-type(-n+6){grid-row:2}
+#hunt-scene button:nth-of-type(n+7){grid-row:3}
+#hunt-scene button:nth-of-type(3n+1){grid-column:1}
+#hunt-scene button:nth-of-type(3n+2){grid-column:2}
+#hunt-scene button:nth-of-type(3n){grid-column:3}
+#hunt-scene button.tried {background:#0b211980}
+#hunt-scene button:focus-visible {outline:3px solid white; outline-offset:-6px}
+#hunt-scene button.located {opacity:1; box-shadow:inset 0 0 0 5px #ffda69}
+#hunt-scene.finished button {visibility:hidden}
+.hunt-actions {display:flex; gap:.55rem; flex-wrap:wrap}
+.hunt-actions button {flex:auto; margin:0}
+@media (min-width:961px) {
+  .seasonal-soup .board-and-list {grid-template-columns:minmax(0,1fr) 32%}
+  .seasonal-soup .board-bottom {max-width:470px; margin:12px auto 0}
+  .seasonal-soup .word-list li {font-size:1rem; padding:.23rem 0}
+  .seasonal-soup #riddle-box {padding:1rem}
+  .seasonal-soup #riddle-box>div {margin-top:.8rem}
+  .seasonal-soup #riddle-text {font-size:1.2rem}
+}
+@media (max-width:540px) {
+  .seasonal-soup .word-list-panel {padding:6px 0}
+  .seasonal-soup .word-list li {font-size:.84rem; padding:2px 0}
+  #riddle-text {font-size:1rem}
+}
