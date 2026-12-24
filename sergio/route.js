@@ -168,24 +168,31 @@ export function mountRoute(root){
   if(now===saved)return false;
   data=incoming;saved=now;load();result.textContent='Partida actualizada desde otra pestaña.';return true;
  }
- // Mantener la pista y el robot a la vista en pantallas bajas, sin mover el foco.
+ // El alto útil cambia con la barra del navegador, la orientación y el tamaño de letra.
+ const nav=document.getElementById('mobile-nav');
  function fitRoute(){
-  if(root.hidden||innerWidth>720||innerWidth>innerHeight)return;
-  const top=document.getElementById('mobile-nav').getBoundingClientRect().bottom+10;
+  if(root.hidden||innerWidth>960||nav.hidden||document.querySelector('dialog[open]'))return;
+  const margin=innerHeight<=350?2:6;
+  const top=nav.getBoundingClientRect().bottom+margin;
+  const bottom=innerHeight-margin;
   const stage=$('.rt-stage').getBoundingClientRect();
-  const pad=$('.rt-input').getBoundingClientRect();
-  if(stage.top<top||pad.bottom>innerHeight){
-   const y=pad.bottom-stage.top<=innerHeight-top?stage.top:board.getBoundingClientRect().top;
-   window.scrollBy({top:y-top,behavior:'instant'});
-  }
+  const panel=($('.rt-win').hidden?$('.rt-input'):$('.rt-win')).getBoundingClientRect();
+  const start=Math.min(stage.top,panel.top),end=Math.max(stage.bottom,panel.bottom);
+  if(start>=top&&end<=bottom)return;
+  // Desplazar solo lo necesario. Si falta espacio, priorizar el tablero.
+  const grid=board.getBoundingClientRect();
+  const offset=end-start<=bottom-top ? (start<top ? start-top : end-bottom) :
+    Math.min(grid.top-top,Math.max(start-top,end-bottom));
+  window.scrollBy({top:offset,behavior:'instant'});
  }
  function focusMap(){
   board.focus({preventScroll:true});
+  if(!nav.hidden&&innerWidth<=960){fitRoute();return;}
   if(board.getBoundingClientRect().top<60||board.getBoundingClientRect().bottom>innerHeight-60)board.scrollIntoView({block:'center'});
  }
  function choose(i,focus=true){
   if(!maps[i])return;
-  data.index=i;store();load();if(focus)focusMap();
+  data.index=i;store();load();if(focus)focusMap();else fitRoute();
  }
  function move(dir){
   if(sync()||complete(map,current))return;
@@ -229,6 +236,11 @@ export function mountRoute(root){
   if(button?.dataset.dir){if(button.getAttribute('aria-disabled')!=='true')move(button.dataset.dir);}
   else if(button?.dataset.tool)tool(button.dataset.tool);
  });
+ // Un deslizamiento rápido no debe iniciar la inercia del navegador, que
+ // en Chromium puede consumir el primer toque en «Siguiente mapa».
+ board.addEventListener('touchmove',event=>{
+  if(pointer&&event.touches.length===1&&event.cancelable)event.preventDefault();
+ },{passive:false});
  board.addEventListener('pointerdown',event=>{
    if(!event.isPrimary||event.button!==0)return;
    pointer={x:event.clientX,y:event.clientY,id:event.pointerId,at:event.target.closest('[data-index]')?.dataset.index};
@@ -257,7 +269,7 @@ export function mountRoute(root){
  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)sync()});
  window.addEventListener('focus',sync);
  load();
- return {surprise:()=>{sync();const choices=maps.map((_,i)=>i).filter(i=>!data.best[i]&&i!==number());
+ return {fitRoute,surprise:()=>{sync();const choices=maps.map((_,i)=>i).filter(i=>!data.best[i]&&i!==number());
    if(!choices.length)for(const [i,m] of maps.entries())if(i!==number()&&complete(m,restore(m,data.history[i]).current))choices.push(i);
    if(choices.length){
     data.index=choices[Math.floor(Math.random()*choices.length)];

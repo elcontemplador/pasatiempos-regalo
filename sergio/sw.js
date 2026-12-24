@@ -1,4 +1,4 @@
-const VERSION='22',CACHE='regalo-sergio-va20f0da1b0b5';
+const VERSION='22',CACHE='regalo-sergio-va845eac13605';
 const CORE=['./state-session.js?v=37','./chess.js?v=36','./chess-engine.js?v=35','./chess-ai-worker.js?v=35','./chess-pieces.js?v=36','./chess.css?v=37','./vendor/chess.js?v=1.4.0','./domino-layout.js?v=33','./domino-drag.js?v=34','./domino.js?v=34','./domino-engine.js?v=31','./domino.css?v=37','./share.js?v=22','./recovery.js?v=28','./','./index.html','./style.css?v=37','./app.js?v=navidad26','./engine.js?v=28','./engine.js','./quiz.js?v=navidad26','./quiz-data.js?v=navidad26','./quiz-engine.js?v=22','./storage.js?v=22','./offline.js?v=22','./icons.js?v=22','./icon.svg','./manifest.webmanifest'];
 const PHOTOS=["./art/bahia.png","./art/bahia-mini.png","./art/fortin.png","./art/fortin-mini.png","./art/cielo.png","./art/cielo-mini.png","./art/carretera.png","./art/carretera-mini.png","./art/mina.png","./art/mina-mini.png","./art/islas.png","./art/islas-mini.png"];
 CORE.push('./navidad/juegos.js','./navidad/datos.js','./navidad/estilo.css');

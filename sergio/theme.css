@@ -169,7 +169,7 @@ body :is(button,a,select,[tabindex]):focus-visible{outline:3px solid #c24e13;out
  .large-text #domino-seat-2{min-width:0}
 }
 @media(max-height:740px) and (orientation:portrait){
- .rt-board{width:min(100%,390px,max(215px,100dvh - 332px))}
+ .rt-board{width:min(100%,390px,max(215px,100dvh - 364px))}
  .rt-input{margin:8px auto}
  .rt-stage{gap:7px}
 }

@@ -80,7 +80,7 @@
 
 #rt-birthday{background:#ffefd6;color:#35264e;padding:9px 10px;display:flex;align-items:center;gap:12px;border-radius:10px;font-size:.96rem;line-height:1.3;font-weight:700}
 #rt-birthday svg{flex:none}
-@media(min-width:590px) and (max-width:1070px) and (orientation:landscape) and (max-height:510px){
+@media(min-width:560px) and (max-width:1070px) and (orientation:landscape) and (max-height:510px){
  .rt-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.08fr);align-items:stretch}
  .rt-panel{display:flex;padding:7px 12px;gap:6px;justify-content:center}
  .rt-label,.rt-tip{display:none}
@@ -100,6 +100,15 @@
  .rt-select{margin:7px 14px}
  .rt-stage{padding:8px 16px}
 }
+@media(orientation:portrait) and (max-height:600px){
+ .rt-frame .rt-stage{padding-block:6px;gap:6px}
+}
+@media(min-width:560px) and (max-width:1070px) and (orientation:landscape) and (max-height:350px){
+ .rt-panel #rt-directions{display:none}
+ .rt-panel{padding-block:4px;gap:4px}
+ .rt-stage{gap:4px;padding-block:2px}
+ .rt-result{min-height:1.15em}
+}
 @media(prefers-reduced-motion:reduce){.rt-actor{transition:none}}
 
 .rt-cleared .rt-actor{background:radial-gradient(circle,#fff6b8,#ffce612f 64%,transparent 70%)}
@@ -118,6 +127,6 @@
 #ruta-view .rt-pad button[aria-disabled=true]{cursor:default}
 .rt-input{scroll-margin-bottom:12px}
 .rt-win{scroll-margin-bottom:12px}
-@media(min-width:590px) and (max-width:1070px) and (orientation:landscape) and (max-height:510px){
+@media(min-width:560px) and (max-width:1070px) and (orientation:landscape) and (max-height:510px){
  #ruta-view .rt-actions button{min-height:42px}
 }

@@ -141,12 +141,24 @@ function updateMobileNav(){
  $('mobile-game-label').textContent=clue?'Busca '+clue.label:mode==='puzzle'&&photo.id===plaza.id?'Puzle':$('tab-'+mode).lastElementChild.firstChild.textContent.trim();
  showMobileNav(mobileLayout.matches&&gameMenu.getBoundingClientRect().bottom<=12);
 }
-let mobileNavQueued=false;
-function queueMobileNav(){if(mobileNavQueued)return;mobileNavQueued=true;requestAnimationFrame(()=>{mobileNavQueued=false;updateMobileNav();});}
+let mobileNavQueued=false,landscape=innerWidth>innerHeight;
+function queueMobileNav(){if(mobileNavQueued)return;mobileNavQueued=true;requestAnimationFrame(()=>{mobileNavQueued=false;
+    // Conservar la partida a la vista al girar, sin saltar desde el menú.
+    const rotated=landscape!==(innerWidth>innerHeight);
+    landscape=innerWidth>innerHeight;
+    if(rotated&&mode==='ruta'&&mobileLayout.matches&&!mobileNav.hidden){
+      // WebKit puede notificar el giro antes de aplicar las reglas de orientación.
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        if(mode!=='ruta'||!mobileLayout.matches||document.activeElement===gameMenu)return;
+        showMobileNav(true);ruta.fitRoute();updateMobileNav();
+      }));
+      return;
+    }
+    updateMobileNav();});}
 window.addEventListener('scroll',queueMobileNav,{passive:true});window.addEventListener('resize',queueMobileNav);
 function mobileGoTo(el){if(!mobileLayout.matches)return;showMobileNav(true);el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:'auto'});queueMobileNav();}
 $('mobile-games').addEventListener('click',()=>{gameMenu.focus({preventScroll:true});gameMenu.scrollIntoView({block:'start',behavior:'auto'});queueMobileNav();});
-gameMenu.addEventListener('click',event=>{if(event.target.closest('.game-tab')){updateMobileNav();mobileGoTo(mode==='ruta'&&innerHeight<795&&innerWidth<innerHeight?document.querySelector('.rt-select'):$('main'));}});
+gameMenu.addEventListener('click',event=>{if(event.target.closest('.game-tab')){updateMobileNav();mobileGoTo(mode==='ruta'&&innerHeight<795&&innerWidth<innerHeight?document.querySelector('.rt-select'):$('main'));if(mode==='ruta')ruta.fitRoute();}});
 $('themes').addEventListener('click',event=>{if(event.target.closest('[data-theme]'))mobileGoTo($('word-title'));});
 $('quiz-topics').addEventListener('click',event=>{if(event.target.closest('[data-quiz-topic]'))mobileGoTo($('quiz-title'));});
 function updateWordToggle(){const collapsed=wordListPanel.classList.contains('words-collapsed');$('word-list-toggle').setAttribute('aria-expanded',String(!collapsed));$('word-list-toggle').textContent=(collapsed?'Ver palabras':'Ocultar palabras')+` · ${found.length}/${theme.words.length}`;}
