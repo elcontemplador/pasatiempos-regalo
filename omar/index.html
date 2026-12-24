@@ -8,6 +8,7 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./style.css?v=37"><link rel="stylesheet" href="./domino.css?v=37"><link rel="stylesheet" href="./chess.css?v=37"><link rel="stylesheet" href="./card-games.css"><link rel="stylesheet" href="./special-games.css"><link rel="stylesheet" href="./pairs.css"><link rel="stylesheet" href="./theme.css">
 <meta property="og:type" content="website"><meta property="og:title" content="Los pasatiempos de Omar"><meta property="og:description" content="Juegos y recuerdos para Omar"><meta property="og:url" content="https://elcontemplador.github.io/pasatiempos-regalo/omar/"><meta property="og:image" content="https://elcontemplador.github.io/pasatiempos-regalo/omar/assets/header.jpg"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./navidad/estilo.css">
 </head>
 <body data-person="omar">
  <a class="skip-link" tabindex="0" href="#main">Saltar al juego</a>
@@ -19,6 +20,26 @@
    <div class="birthday-note"><p>Rutas, motores y buenos ratos</p></div>
   </header>
   <aside id="personal-welcome" class="personal-dedication" aria-label="Dedicatoria de bienvenida" hidden><div><p>Omar, aquí tienes unos pasatiempos inspirados en algunas de las cosas que te gustan. Espero que los disfrutes y que pases muy buenos ratos.</p><p class="dedication-signature">Un abrazo, Fernando</p></div><button type="button" id="close-personal-welcome" aria-label="Cerrar dedicatoria">×</button></aside>
+  <section id="especial-navidad" class="holiday" aria-labelledby="holiday-title">
+   <div class="holiday-head">
+    <img src="./navidad/plaza.thumb.jpg" alt="" width="360" height="270">
+    <h2 id="holiday-title">Navidad en Salamanca</h2>
+   </div>
+   <div class="holiday-games">
+    <button type="button" data-christmas-game="words" aria-label="Sopas de Navidad" aria-describedby="holiday-words" disabled>
+     <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="4"/><path d="M7.5 9h2m5.5 0h2m5.5 0h2M7.5 23h2m5.5 0h2m5.5 0h2"/><rect x="7" y="14" width="18" height="4" rx="2"/></svg>
+     <span>Sopas de Navidad<small id="holiday-words">36 palabras con pistas</small></span>
+    </button>
+    <button type="button" data-christmas-game="quiz" aria-label="Trivial de Navidad" aria-describedby="holiday-quiz" disabled>
+     <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M11 25H8a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5h16a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5h-6l-7 5z"/><path d="M12.5 11.6a3.6 3.6 0 1 1 5.2 3.1Q16 15.6 16 17m0 3v.4"/></svg>
+     <span>Trivial de Navidad<small id="holiday-quiz">10 preguntas por ronda</small></span>
+    </button>
+    <button type="button" data-christmas-game="puzzle" aria-label="Puzle de la Plaza Mayor" aria-describedby="holiday-puzzle" disabled>
+     <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 28v-8a3.5 3.5 0 1 0 0-5V8h7a3.5 3.5 0 1 1 6 0h7v7a3.5 3.5 0 1 1 0 5v8h-7a3.5 3.5 0 1 0-6 0z"/></svg>
+     <span>Puzle de la Plaza Mayor<small id="holiday-puzzle">9 o 16 piezas</small></span>
+    </button>
+   </div>
+  </section>
   <nav id="game-menu" tabindex="-1" class="game-tabs" aria-label="Elige un juego">
    <button id="tab-words" class="game-tab active" aria-pressed="true"><span class="tab-icon" aria-hidden="true">Aa</span><span>Sopas de letras<small>Palabras que te acompañan</small></span></button>
    <button id="tab-puzzle" class="game-tab" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v6h3v3h-3v9M3 12h5v3h4m0-3h9"/></svg><span>Puzles con tus fotos<small>Una pieza, un recuerdo</small></span></button>
@@ -36,38 +57,42 @@
     <div class="words-layout">
      <div class="theme-side" role="group" aria-labelledby="themes-title"><h2 id="themes-title" class="section-label">¿Qué te apetece buscar?</h2><div id="themes" class="theme-list"></div><button id="word-jump" class="comfort-button mobile-only">Ir al tablero ↓</button><p class="side-note">Cada tablero es diferente.<br>El buen rato lo pones tú.</p></div>
      <div class="play-area">
-      <div class="play-heading"><div><h2 id="word-title"></h2><p id="word-description"></p></div><span class="game-tag">SOPA DE LETRAS</span></div>
+      <a id="back-season-words" class="season-return" href="#especial-navidad" data-season-return="words" hidden>‹ Volver a Navidad</a><div class="play-heading"><div><h2 id="word-title"></h2><p id="word-description"></p></div><span class="game-tag">SOPA DE LETRAS</span></div>
       <div class="game-toolbar"><fieldset class="segmented"><legend class="sr-only">Dificultad de la sopa</legend><label><input type="radio" name="difficulty" value="calma" checked><span>Con calma</span></label><label><input type="radio" name="difficulty" value="reto"><span>Un reto</span></label></fieldset><button class="text-button" id="new-word">↻ Otro tablero</button></div>
       <div id="word-recovery-tools" class="recovery-tools" hidden><button id="word-recover" class="text-button recovery-button">↶ Recuperar tablero anterior</button></div>
+      <div id="soup-choice" hidden>
+       <select id="christmas-soup" aria-label="Sopa de Navidad"><option value="navidad">1 · Tradiciones</option><option value="navidad-mesa">2 · La cena</option><option value="navidad-reyes">3 · Reyes</option></select>
+       <button class="comfort-button" id="soup-riddles" aria-controls="riddle-box" aria-expanded="false">Adivinanzas</button>
+      </div>
       <p class="instruction" id="word-instruction">Toca la primera y la última letra de una palabra.</p>
       <div class="board-and-list"><div class="board-panel"><p class="mobile-board-tip">¿Casillas pequeñas? Puedes ampliarlas para jugar con más comodidad.</p><button type="button" id="word-zoom" class="text-button mobile-only board-zoom" aria-pressed="false" aria-controls="word-grid">Ampliar casillas</button><p id="word-zoom-help" class="board-zoom-help" hidden>Desliza el tablero hacia los lados para verlo completo.</p><div class="word-grid-scroll"><div id="word-grid" class="word-grid" role="group" aria-label="Tablero de sopa de letras"></div></div><p id="word-feedback" class="inline-feedback" aria-hidden="true"></p><div class="board-bottom"><span id="word-progress"></span><button class="hint-button" id="word-hint">Dame una pista</button></div></div>
-       <div class="word-list-panel"><h3 id="word-list-title">Palabras a encontrar</h3><button id="word-list-toggle" class="text-button mobile-only" aria-expanded="true" aria-controls="word-list word-normalization">Ocultar palabras</button><ul id="word-list" class="word-list"></ul><p id="word-normalization" class="small-note">Sin espacios ni tildes en el tablero. La Ñ conserva su sitio.</p></div>
+       <div class="word-list-panel"><div id="riddle-box" hidden><h3>¿Qué palabra soy? <span id="riddle-length"></span></h3><p id="riddle-text" aria-live="polite" aria-atomic="true"></p><div><button id="riddle-show" class="hint-button">Ver palabra</button><button id="riddle-next" class="text-button">Otra adivinanza</button></div></div><h3 id="word-list-title">Palabras a encontrar</h3><button id="word-list-toggle" class="text-button mobile-only" aria-expanded="true" aria-controls="word-list word-normalization">Ocultar palabras</button><ul id="word-list" class="word-list"></ul><p id="word-normalization" class="small-note">Sin espacios ni tildes en el tablero. La Ñ conserva su sitio.</p></div>
       </div>
-      <div id="word-win" tabindex="-1" class="win-message" hidden><strong>¡Todas encontradas, Omar!</strong><span>Otra sopa cuando te apetezca.</span><button class="primary-button" id="word-again">Jugar otra vez</button></div>
+      <div id="word-win" tabindex="-1" class="win-message" hidden><strong>¡Todas encontradas, Omar!</strong><span id="word-win-note">Otra sopa cuando te apetezca.</span><button id="next-soup" class="comfort-button" hidden></button><button class="primary-button" id="word-again">Jugar otra vez</button><a id="finish-words" class="season-return season-end" href="#especial-navidad" data-season-return="words" hidden>Elegir otro juego de Navidad</a></div>
      </div>
     </div>
    </section>
    <section id="puzzle-view" hidden aria-labelledby="puzzle-title">
     <div class="puzzle-layout"><div class="photo-side" role="group" aria-labelledby="memory-title"><h2 id="memory-title" class="section-label">Tu recuerdo</h2><div class="chosen-memory"><img id="chosen-photo" alt=""><div><p id="chosen-title"></p><p id="photo-credit" class="photo-credit" hidden></p><button id="change-photo" class="comfort-button">Cambiar foto <span aria-hidden="true">↗</span></button></div></div></div>
-     <div id="puzzle-play" class="play-area"><div class="play-heading"><div><h2 id="puzzle-title">Una sonrisa de hoy</h2><p>Vamos a poner cada pieza en su sitio.</p></div><span class="game-tag">PUZLE DE FOTOS</span></div>
+     <div id="puzzle-play" class="play-area"><a id="back-season-puzzle" class="season-return" href="#especial-navidad" data-season-return="puzzle" hidden>‹ Volver a Navidad</a><div class="play-heading"><div><h2 id="puzzle-title">Una sonrisa de hoy</h2><p>Vamos a poner cada pieza en su sitio.</p></div><span class="game-tag">PUZLE DE FOTOS</span></div>
       <div class="game-toolbar"><fieldset class="segmented"><legend class="sr-only">Número de piezas</legend><label><input type="radio" name="pieces" value="3" checked><span>9 piezas</span></label><label><input type="radio" name="pieces" value="4"><span>16 piezas</span></label></fieldset><button class="text-button" id="new-puzzle">↻ Mezclar</button><button class="comfort-button" id="expand-puzzle" aria-haspopup="dialog">Ampliar puzle</button></div>
       <div id="puzzle-recovery-tools" class="recovery-tools" hidden><button id="puzzle-recover" class="text-button recovery-button">↶ Recuperar puzle anterior</button></div>
-      <p class="instruction">Toca dos piezas para intercambiarlas.</p>
+      <p class="instruction" id="puzzle-instruction">Toca dos piezas para intercambiarlas.</p>
       <div class="puzzle-surface"><div id="puzzle-board" class="puzzle-board" role="group" aria-label="Piezas de la fotografía"></div></div>
-      <p id="puzzle-feedback" class="inline-feedback" aria-hidden="true"></p><div class="puzzle-bottom"><span id="puzzle-progress"></span><button class="hint-button" id="show-photo">Ver la foto</button></div>
-      <div id="puzzle-win" tabindex="-1" class="win-message" hidden><strong>¡La foto está completa!</strong><span>Un recuerdo, pieza a pieza.</span><button class="primary-button" id="puzzle-again">Volver a jugar</button></div>
+      <p id="puzzle-feedback" class="inline-feedback" aria-hidden="true"></p><div class="puzzle-bottom"><span id="puzzle-progress"></span><button class="hint-button" id="puzzle-hint" hidden>Dame una pista</button><button class="hint-button" id="show-photo">Ver la foto</button></div>
+      <div id="puzzle-win" tabindex="-1" class="win-message" hidden><strong>¡La foto está completa!</strong><span id="puzzle-win-note">Un recuerdo, pieza a pieza.</span><button id="hunt-open" class="comfort-button" aria-haspopup="dialog" hidden>Buscar tres detalles en la foto</button><button class="primary-button" id="puzzle-again">Volver a jugar</button><a id="finish-puzzle" class="season-return season-end" href="#especial-navidad" data-season-return="puzzle" hidden>Elegir otro juego de Navidad</a></div>
      </div></div>
    </section>
    <section id="quiz-view" hidden aria-labelledby="quiz-title">
     <div class="quiz-layout">
      <div role="group" aria-labelledby="quiz-topics-title"><h2 id="quiz-topics-title" class="section-label">Elige un tema</h2><div id="quiz-topics" class="theme-list"></div><p class="side-note">Para jugar solo<br>o en buena compañía.</p></div>
      <div class="play-area quiz-play">
-      <div class="play-heading"><div><h2 id="quiz-title"></h2><p id="quiz-description"></p></div><span class="game-tag">TRIVIAL</span></div>
+      <a id="back-season-quiz" class="season-return" href="#especial-navidad" data-season-return="quiz" hidden>‹ Volver a Navidad</a><div class="play-heading"><div><h2 id="quiz-title"></h2><p id="quiz-description"></p></div><span class="game-tag">TRIVIAL</span></div>
      <p id="quiz-sync-notice" class="sync-notice" role="status" aria-live="polite"></p>
       <div class="quiz-progress-line"><span id="quiz-progress"></span><span id="quiz-score"></span></div>
       <progress id="quiz-meter" max="10" value="0" aria-label="Preguntas respondidas"></progress>
       <div id="quiz-question-area">
-       <h3 id="quiz-question" tabindex="-1"></h3><p class="quiz-instruction">Toca la respuesta que creas correcta.</p>
+       <h3 id="quiz-question" tabindex="-1"></h3><p id="quiz-instruction" class="quiz-instruction">Toca la respuesta que creas correcta.</p>
        <div id="quiz-help" class="quiz-help"><button id="quiz-fifty" class="hint-button" aria-describedby="quiz-help-note">Comodín 50/50</button><p id="quiz-help-note" role="status" aria-live="polite" aria-atomic="true">Una vez por partida. Deja dos opciones.</p></div>
        <div id="quiz-answers" class="quiz-answers" role="group" aria-labelledby="quiz-question"></div>
        <div id="quiz-feedback" tabindex="-1" class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
@@ -75,7 +100,7 @@
       </div>
       <div id="quiz-result" class="quiz-result" hidden>
        <p class="eyebrow">¡PARTIDA COMPLETADA!</p><h3 id="quiz-result-title" tabindex="-1"></h3><p id="quiz-result-message"></p>
-       <button id="quiz-again" class="primary-button">Otras 10 preguntas</button>
+       <div id="second-chance" hidden><button id="quiz-retry" class="comfort-button"></button><div id="retry-round" hidden></div></div><button id="quiz-again" class="primary-button">Otras 10 preguntas</button><a id="finish-quiz" class="season-return season-end" href="#especial-navidad" data-season-return="quiz" hidden>Elegir otro juego de Navidad</a>
        <details id="quiz-review"><summary>Repasar las respuestas</summary><ol id="quiz-review-list"></ol></details>
       </div>
      </div>
@@ -136,6 +161,19 @@
   <div class="app-status"><div id="update-notice" hidden><p role="status">Hay una versión nueva. Tus partidas se conservan.</p><button id="apply-update" class="comfort-button">Actualizar</button></div><p id="storage-status" role="status" hidden></p><p id="offline-status" role="status">Preparando el juego sin conexión…</p><button id="offline-retry" class="text-button" hidden>Reintentar descarga</button></div>
   <footer><p>Un regalo para Omar.</p><button type="button" id="open-personal-welcome" class="text-button" aria-controls="personal-welcome" aria-expanded="false">Ver dedicatoria</button><button id="install-help" class="text-button">Llevar al móvil</button><button id="share-friends" class="text-button">Compartir con amigos</button><p class="site-credit">Hecha por <a href="https://www.fernandonieto.es/">Fernando Nieto Lobato</a> con Codex</p></footer>
  </div>
+<dialog id="hunt-dialog" aria-labelledby="hunt-heading">
+  <button class="dialog-close" aria-label="Cerrar búsqueda">×</button>
+  <h2 id="hunt-heading">Busca en la plaza</h2>
+  <p id="hunt-question" tabindex="-1"></p>
+  <div id="hunt-scene" role="group" aria-labelledby="hunt-question"><img src="./navidad/plaza.jpg" alt="Plaza Mayor de Salamanca iluminada en Navidad" width="1200" height="900"></div>
+  <p id="hunt-notice" role="status"></p>
+  <div class="hunt-actions">
+   <button id="hunt-help" class="hint-button">Muéstramelo</button>
+   <button id="hunt-next" class="primary-button" hidden></button>
+   <button id="hunt-again" class="primary-button" hidden>Volver a buscar</button>
+   <button class="comfort-button dialog-done">Volver al puzle</button>
+  </div>
+ </dialog>
  <dialog id="gallery-dialog" aria-labelledby="gallery-title"><button class="dialog-close" aria-label="Cerrar galería">×</button><h2 id="gallery-title">Elige un recuerdo</h2><p class="gallery-note">Tus fotos, muchas historias. Tu puzle se guarda al cambiar de foto.</p><div id="photo-options" class="photo-options"></div><button class="primary-button dialog-done">Seguir jugando</button></dialog>
  <dialog id="puzzle-zoom-dialog" aria-labelledby="puzzle-zoom-title"><div class="puzzle-zoom-heading"><h2 id="puzzle-zoom-title">Puzle ampliado</h2><button class="comfort-button" id="close-puzzle-zoom">Volver</button></div><p class="puzzle-zoom-tip">El tablero se adapta a la pantalla. Juega sin prisa.</p><p id="puzzle-zoom-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p></dialog>
  <dialog id="photo-dialog" aria-labelledby="reference-title"><button class="dialog-close" aria-label="Cerrar fotografía">×</button><h2 id="reference-title">La foto completa</h2><img id="reference-photo" alt=""/><button class="primary-button dialog-done">Seguir jugando</button></dialog>
@@ -155,6 +193,6 @@
  <dialog id="chess-promotion-dialog" aria-labelledby="chess-promotion-title"><button class="dialog-close" aria-label="Cancelar coronación">×</button><h2 id="chess-promotion-title">Tu peón ha llegado</h2><p>Elige la pieza en la que quieres convertirlo.</p><div id="chess-promotion-options" class="chess-promotion-options"></div></dialog>
  <dialog id="chess-history-dialog" aria-labelledby="chess-history-title"><button class="dialog-close" aria-label="Cerrar jugadas de ajedrez">×</button><h2 id="chess-history-title">Las jugadas de esta partida</h2><ol id="chess-history-list" class="chess-history-list"></ol><button class="primary-button dialog-done">Seguir jugando</button></dialog>
  <dialog id="chess-resign-dialog" aria-labelledby="chess-resign-title"><button class="dialog-close" aria-label="Cancelar fin de partida">×</button><h2 id="chess-resign-title">¿Terminamos esta partida?</h2><p>Se dará la victoria al ordenador. Después podrás empezar otra o retomar esta misma partida.</p><div class="chess-option-actions"><button class="comfort-button dialog-done">Seguir jugando</button><button id="chess-confirm-resign" class="text-button">Sí, terminar partida</button></div></dialog>
- <script type="module" src="./app.js?v=37"></script>
+ <script type="module" src="./app.js?v=navidad26"></script>
 </body>
 </html>

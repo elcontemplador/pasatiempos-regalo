@@ -1,7 +1,8 @@
+import {updateHolidayQuiz} from './navidad/juegos.js';
 import {createStateSession} from './state-session.js?v=37';
 import {icon} from './icons.js?v=22';
 import {readState,saveState} from './storage.js?v=22';
-import {quizTopics} from './quiz-data.js?v=29';
+import {quizTopics} from './quiz-data.js?v=navidad26';
 import {makeRound,restoreRound,scoreRound,useFifty} from './quiz-engine.js?v=22';
 const KEY='regalo-omar-quiz-v1';
 export function initQuiz(){
@@ -33,7 +34,7 @@ export function initQuiz(){
  function start(){const next=makeRound(topic.questions,seen[topic.id],Math.random,rounds[topic.id]?.ids||[]);rounds[topic.id]=next.round;seen[topic.id]=next.seen;save();}
  function renderTopics(){
   const root=$('quiz-topics'),focused=root.contains(document.activeElement)?document.activeElement.dataset.quizTopic:null;root.replaceChildren();
-  quizTopics.forEach(t=>{const b=document.createElement('button');b.className='theme-button'+(topic.id===t.id?' active':'');b.dataset.quizTopic=t.id;b.setAttribute('aria-pressed',String(topic.id===t.id));
+  quizTopics.forEach(t=>{if(t.id==="navidad")return;const b=document.createElement('button');b.className='theme-button'+(topic.id===t.id?' active':'');b.dataset.quizTopic=t.id;b.setAttribute('aria-pressed',String(topic.id===t.id));
    const label=document.createElement('span');label.textContent=t.title;const small=document.createElement('small');small.textContent=`${t.questions.length} preguntas`;label.append(small);b.innerHTML=icon(t.icon||{salamanca:'pin',campos:'sprout',deporte:'cup',recuerdos:'tv',rincones:'map',refranes:'chat'}[t.id]||'chat');b.append(label);
    b.addEventListener('click',()=>{sync();$('quiz-sync-notice').textContent='';topic=t;ensureRound();save();renderTopics();render();});$('quiz-topics').append(b);
   });
@@ -42,6 +43,7 @@ export function initQuiz(){
  function sourceLink(q){const a=document.createElement('a');a.href=q.source;a.target='_blank';a.rel='noopener noreferrer';a.className='quiz-source';a.textContent='Saber más · fuente';a.setAttribute('aria-label','Consultar la fuente de esta curiosidad (se abre en otra pestaña)');return a;}
  function render(){
   const r=rounds[topic.id],done=r.index===10;
+  updateHolidayQuiz(topic,r);
   $('quiz-title').textContent=topic.heading;$('quiz-description').textContent=topic.description;
   $('quiz-question-area').hidden=done;$('quiz-result').hidden=!done;
   $('quiz-feedback').hidden=true;$('quiz-feedback').replaceChildren();$('quiz-next').hidden=true;
@@ -67,7 +69,8 @@ export function initQuiz(){
    const text=document.createElement('span');text.textContent=q.options[option];b.append(letter,text);
    if(answered&&option===q.answer){b.classList.add('correct');const mark=document.createElement('span');mark.className='quiz-mark';mark.textContent='✓ Correcta';b.append(mark);}
    else if(answered&&option===r.answers[r.index]){b.classList.add('incorrect');const mark=document.createElement('span');mark.className='quiz-mark';mark.textContent='Tu respuesta';b.append(mark);}
-   b.addEventListener('click',()=>{if(sync())return;const fresh=rounds[topic.id];if(fresh.ids[fresh.index]!==q.id||fresh.answers.length>fresh.index||eliminated)return;$('quiz-sync-notice').textContent='';fresh.answers.push(option);save();render();$('quiz-feedback').focus({preventScroll:true});$('quiz-feedback').scrollIntoView({block:'start'});});$('quiz-answers').append(b);
+   b.addEventListener('click',()=>{if(sync())return;const fresh=rounds[topic.id];if(fresh.ids[fresh.index]!==q.id||fresh.answers.length>fresh.index||eliminated)return;$('quiz-sync-notice').textContent='';fresh.answers.push(option);save();render();$('quiz-feedback').focus({preventScroll:true});if(topic.id==='navidad'&&$('quiz-next').getBoundingClientRect().bottom-$('quiz-feedback').getBoundingClientRect().top<innerHeight-90)$('quiz-next').scrollIntoView({block:'nearest'});
+   else $('quiz-feedback').scrollIntoView({block:'start'});});$('quiz-answers').append(b);
   });
   if(answered){
    const correct=r.answers[r.index]===q.answer,lead=document.createElement('strong'),p=document.createElement('p');lead.textContent=correct?'¡Correcto!':`La respuesta es: ${q.options[q.answer]}.`;p.textContent=q.explanation;
@@ -75,12 +78,15 @@ export function initQuiz(){
   }
  }
  $('quiz-fifty').addEventListener('click',()=>{if(sync())return;$('quiz-sync-notice').textContent='';if(!useFifty(rounds[topic.id],topic.questions))return;save();render();const first=$('quiz-answers').querySelector('button:not([hidden])');first.focus({preventScroll:true});first.scrollIntoView({block:'nearest'});});
- $('quiz-next').addEventListener('click',()=>{if(sync())return;$('quiz-sync-notice').textContent='';const r=rounds[topic.id];if(r.answers.length!==r.index+1||r.index>=10)return;r.index++;save();render();const focus=$(r.index===10?'quiz-result-title':'quiz-question');focus.focus({preventScroll:true});focus.scrollIntoView({block:'nearest'});});
+ $('quiz-next').addEventListener('click',()=>{if(sync())return;$('quiz-sync-notice').textContent='';const r=rounds[topic.id];if(r.answers.length!==r.index+1||r.index>=10)return;r.index++;save();render();const focus=$(r.index===10?'quiz-result-title':'quiz-question');focus.focus({preventScroll:true});if(topic.id==='navidad')$(r.index===10?'quiz-result':'quiz-progress').scrollIntoView({block:'start'});
+   else focus.scrollIntoView({block:'nearest'});});
  $('quiz-again').addEventListener('click',()=>{if(sync())return;$('quiz-sync-notice').textContent='';start();render();$('quiz-question').focus({preventScroll:true});$('quiz-title').scrollIntoView({block:'start'});});
  ensureRound();ready=true;renderTopics();render();save();
- return {surprise(){
+ return {openChristmas(){
+   sync();$('quiz-sync-notice').textContent='';topic=quizTopics.find(t=>t.id==='navidad');ensureRound();save();renderTopics();render();
+  },surprise(){
   sync();$('quiz-sync-notice').textContent='';
-  const others=quizTopics.filter(t=>t.id!==topic.id),unfinished=others.filter(t=>!rounds[t.id]||rounds[t.id].index<10),pool=unfinished.length?unfinished:others;
+  const others=quizTopics.filter(t=>t.id!=="navidad"&&t.id!==topic.id),unfinished=others.filter(t=>!rounds[t.id]||rounds[t.id].index<10),pool=unfinished.length?unfinished:others;
   topic=pool[Math.floor(Math.random()*pool.length)];ensureRound();save();renderTopics();render();return topic.title;
  }};
 }

@@ -1,3 +1,4 @@
+import {initHoliday,soups,plaza} from './navidad/juegos.js';
 import {mountSpecialGame} from './special-games.js';
 import {mountCardGame} from './card-games.js';
 import {createStateSession} from './state-session.js?v=37';
@@ -7,22 +8,23 @@ import {cleanRecoveries,wordRecovery,puzzleRecovery} from './recovery.js?v=28';
 import {initSharing} from './share.js?v=22';
 import {initLetters} from './letters.js?v=37';
 import {themes,photos,normalize,makeWordSearch,matchWord,newPuzzle,swapTiles,puzzleSolved} from './engine.js?v=28';
-import {initQuiz} from './quiz.js?v=37';
+import {initQuiz} from './quiz.js?v=navidad26';
 import {asRecord,readState,saveState} from './storage.js?v=22';
 import {initOffline} from './offline.js?v=22';
 const GAMES=['words','puzzle','quiz','letters','sudoku','domino','chess','tute','mus'];
 const $=id=>document.getElementById(id),KEY='regalo-chuchi-v1';
 import {icon} from './icons.js?v=22';
+const allThemes=[...themes,...soups],puzzlePhotos=[...photos,plaza];
 let stored=readState(KEY);
-const RECOVERY_KEY='regalo-chuchi-recovery-v1';let recoveries=cleanRecoveries(readState(RECOVERY_KEY),themes,photos);
+const RECOVERY_KEY='regalo-chuchi-recovery-v1';let recoveries=cleanRecoveries(readState(RECOVERY_KEY),allThemes,puzzlePhotos);
 function saveRecoveries(){return recoverySession.write(recoveries);}
-let theme=themes.find(t=>t.id===stored.theme)||themes[0],difficulty=stored.difficulty==='reto'?'reto':'calma',photo=photos.find(p=>p.id===stored.photo)||photos[0],size=stored.size===4?4:3,mode=GAMES.includes(stored.mode)?stored.mode:'words';
+let theme=allThemes.find(t=>t.id===stored.theme)||themes[0],difficulty=stored.difficulty==='reto'?'reto':'calma',photo=puzzlePhotos.find(p=>p.id===stored.photo)||photos[0],size=stored.size===4?4:3,mode=GAMES.includes(stored.mode)?stored.mode:'words';
 let board,found=[],foundPaths={},wordFirst=null,hintCell=null,hintTimer,puzzle,selected=null,moves=0;
 const dialogTriggers=new WeakMap();
 let wordStates=asRecord(stored.wordStates),puzzleStates=asRecord(stored.puzzleStates);
 function wordKey(){return `${theme.id}-${difficulty}`;}function puzzleKey(){return `${photo.id}-${size}`;}
 const gameSession=createStateSession(KEY,['wordStates','puzzleStates'],adoptGames);
-const recoverySession=createStateSession(RECOVERY_KEY,['words','puzzles'],value=>{recoveries=cleanRecoveries(value,themes,photos);if(board)paintWords();if(puzzle)paintPuzzle();});
+const recoverySession=createStateSession(RECOVERY_KEY,['words','puzzles'],value=>{recoveries=cleanRecoveries(value,allThemes,puzzlePhotos);if(board)paintWords();if(puzzle)paintPuzzle();});
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function adoptGames(value,external){
  const ownWord=board?{seed:board.seed,found,paths:foundPaths,...(board.version===2?{version:2}:{})}:null,ownPuzzle=puzzle?{tiles:puzzle,moves}:null;
@@ -36,7 +38,7 @@ function adoptGames(value,external){
  return !!(changedWord||changedPuzzle);
 }
 function syncGames(){const changed=gameSession.sync();recoverySession.sync();return changed;}
-function save(){wordStates[wordKey()]={seed:board.seed,found,paths:foundPaths,...(board.version===2?{version:2}:{})};puzzleStates[puzzleKey()]={tiles:puzzle,moves};return gameSession.write({theme:theme.id,difficulty,photo:photo.id,size,mode,wordStates,puzzleStates});}
+function save(){wordStates[wordKey()]={seed:board.seed,found,paths:foundPaths,...(board.version===2?{version:2}:{})};puzzleStates[puzzleKey()]={tiles:puzzle,moves};return gameSession.write({theme:theme.id,christmasSoup:holiday.lastSoup(),difficulty,photo:photo.id,size,mode,wordStates,puzzleStates});}
 window.addEventListener('storage',e=>{if(e.key===KEY)syncGames();if(e.key===RECOVERY_KEY)recoverySession.sync();});
 window.addEventListener('focus',syncGames);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncGames();});
@@ -55,6 +57,7 @@ function validTiles(tiles){return Array.isArray(tiles)&&tiles.length===size*size
 function loadPuzzle(reset=false){const saved=!reset&&puzzleStates[puzzleKey()];puzzle=validTiles(saved?.tiles)?[...saved.tiles]:newPuzzle(size);moves=Number.isSafeInteger(saved?.moves)&&saved.moves>=0?saved.moves:0;selected=null;renderPuzzle();}
 function renderThemes(){const root=$('themes'),focused=root.contains(document.activeElement)?document.activeElement.dataset.theme:null;root.replaceChildren();themes.forEach(t=>{const b=document.createElement('button');b.className='theme-button'+(theme.id===t.id?' active':'');b.setAttribute('aria-pressed',String(theme.id===t.id));b.dataset.theme=t.id;b.innerHTML=icon(t.icon)+`<span>${t.short}<small>${t.words.length} ${t.unit||'palabras'}</small></span>`;b.addEventListener('click',()=>{syncGames();save();theme=t;loadWords();renderThemes();save();say('');});root.append(b);});if(focused)root.querySelector(`[data-theme="${focused}"]`)?.focus({preventScroll:true});}
 function renderWords(){
+  holiday.startSoup(theme);
   $('word-title').textContent=theme.title;$('word-description').textContent=theme.subtitle;
   $('word-list-title').textContent=theme.unit==='títulos'?'Títulos a encontrar':'Palabras a encontrar';
   $('word-instruction').textContent=difficulty==='calma'?'Toca la primera y la última letra. Busca hacia la derecha y hacia abajo.':'Toca la primera y la última letra. También hay diagonales y palabras al revés.';
@@ -69,6 +72,7 @@ function paintWords(){
   updateWordToggle();
   $('word-progress').textContent=`${found.length} de ${theme.words.length} encontradas`;
   $('word-win').hidden=found.length!==theme.words.length;$('word-hint').disabled=found.length===theme.words.length;
+  holiday.paintSoup();
   $('word-recovery-tools').hidden=!recoveries.words[wordKey()];
 }
 function chooseLetter(i){
@@ -84,7 +88,7 @@ function chooseLetter(i){
 }
 $('word-grid').addEventListener('keydown',e=>{const i=Number(e.target.dataset.index);if(!Number.isInteger(i))return;const offsets={ArrowUp:-board.cols,ArrowDown:board.cols,ArrowLeft:-1,ArrowRight:1};if(e.key==='Escape'){wordFirst=null;hintCell=null;paintWords();say('Selección cancelada.');return;}if(e.key in offsets){e.preventDefault();const next=Math.min(board.grid.length-1,Math.max(0,i+offsets[e.key]));e.target.tabIndex=-1;const target=$('word-grid').children[next];target.tabIndex=0;revealLetter(target);}});
 $('word-grid').addEventListener('focusin',e=>{if(e.target.classList.contains('letter')){[...$('word-grid').children].forEach(b=>b.tabIndex=b===e.target?0:-1);}});
-$('word-hint').addEventListener('click',()=>{if(syncGames())return;const next=board.placements.find(p=>!found.includes(p.text));if(!next)return;wordFirst=null;hintCell=next.cells[0];paintWords();revealLetter($('word-grid').children[hintCell],true);say(`Busca «${next.label}». Primera letra: fila ${Math.floor(hintCell/board.cols)+1}, columna ${hintCell%board.cols+1}, marcada en amarillo.`);clearTimeout(hintTimer);hintTimer=setTimeout(()=>{hintCell=null;paintWords();},12000);});
+$('word-hint').addEventListener('click',()=>{if(syncGames())return;const next=board.placements.find(p=>p.label===holiday.preferred())||board.placements.find(p=>!found.includes(p.text));if(!next)return;wordFirst=null;hintCell=next.cells[0];paintWords();revealLetter($('word-grid').children[hintCell],true);say(`Busca «${next.label}». Primera letra: fila ${Math.floor(hintCell/board.cols)+1}, columna ${hintCell%board.cols+1}, marcada en amarillo.`);clearTimeout(hintTimer);hintTimer=setTimeout(()=>{hintCell=null;paintWords();},12000);});
 function newWords(){if(syncGames())return;const previous=wordRecovery({seed:board.seed,found,paths:foundPaths,...(board.version===2?{version:2}:{})},theme.words);if(previous){recoveries.words[wordKey()]=previous;saveRecoveries();}loadWords(true);save();say('Un tablero nuevo, cuando tú quieras.');revealLetter($('word-grid').firstElementChild);}
 $('new-word').addEventListener('click',newWords);$('word-again').addEventListener('click',newWords);
 $('word-recover').addEventListener('click',()=>{
@@ -106,7 +110,7 @@ function renderPuzzle(){
   const root=$('puzzle-board');root.replaceChildren();root.style.setProperty('--pieces',size);root.parentElement.style.setProperty('--photo-padding',`${photo.height/photo.width*100}%`);
   puzzle.forEach((tile,index)=>{const b=document.createElement('button');b.className='puzzle-piece';b.dataset.index=index;b.setAttribute('aria-label',`Pieza ${tile+1}, posición ${index+1}`);b.setAttribute('aria-pressed','false');const img=document.createElement('img');img.src=photo.src;img.alt='';img.draggable=false;img.setAttribute('aria-hidden','true');img.style.width=img.style.height=`${size*100}%`;img.style.left=`${-(tile%size)*100}%`;img.style.top=`${-Math.floor(tile/size)*100}%`;b.append(img);b.addEventListener('click',()=>choosePiece(index));root.append(b);});paintPuzzle();queuePuzzleFit();
 }
-function paintPuzzle(){const solved=puzzleSolved(puzzle);[...$('puzzle-board').children].forEach((b,i)=>{b.classList.toggle('selected',i===selected);b.setAttribute('aria-pressed',String(i===selected));b.disabled=solved;});$('puzzle-board').classList.toggle('solved',solved);$('puzzle-progress').textContent=`${puzzle.filter((v,i)=>v===i).length} de ${size*size} en su sitio · ${moves} ${moves===1?'cambio':'cambios'}`;$('puzzle-win').hidden=!solved;$('puzzle-recovery-tools').hidden=!recoveries.puzzles[puzzleKey()];}
+function paintPuzzle(){const solved=puzzleSolved(puzzle);[...$('puzzle-board').children].forEach((b,i)=>{b.classList.toggle('selected',i===selected);b.setAttribute('aria-pressed',String(i===selected));b.disabled=solved;});$('puzzle-board').classList.toggle('solved',solved);$('puzzle-progress').textContent=`${puzzle.filter((v,i)=>v===i).length} de ${size*size} en su sitio · ${moves} ${moves===1?'cambio':'cambios'}`;$('puzzle-win').hidden=!solved;holiday.paintPhoto();$('puzzle-recovery-tools').hidden=!recoveries.puzzles[puzzleKey()];}
 function choosePiece(index){if(syncGames())return;if(puzzleSolved(puzzle))return;if(selected===null){selected=index;paintPuzzle();say('Elige la pieza con la que quieres intercambiarla.');return;}if(selected===index){selected=null;paintPuzzle();say('Selección cancelada.');return;}puzzle=swapTiles(puzzle,selected,index);moves++;selected=null;renderPuzzle();save();if(puzzleSolved(puzzle)){say('¡Puzle completo! ¡Felicidades, Chuchi!');$('puzzle-win').focus({preventScroll:true});$('puzzle-win').scrollIntoView({block:'nearest'});}else{say('Piezas intercambiadas.');$('puzzle-board').children[index].focus({preventScroll:true});}}
 function newPhotoPuzzle(){if(syncGames())return;const previous=puzzleRecovery({tiles:puzzle,moves},size);if(previous){recoveries.puzzles[puzzleKey()]=previous;saveRecoveries();}loadPuzzle(true);save();say('Las piezas están mezcladas. ¡A jugar!');const first=$('puzzle-board').firstElementChild;first.focus({preventScroll:true});first.scrollIntoView({block:'nearest'});}
 $('new-puzzle').addEventListener('click',newPhotoPuzzle);$('puzzle-again').addEventListener('click',newPhotoPuzzle);
@@ -128,7 +132,7 @@ function showMobileNav(show){
  document.documentElement.style.setProperty('--mobile-nav-height',show?mobileNav.getBoundingClientRect().height+'px':'0px');
 }
 function updateMobileNav(){
- $('mobile-game-label').textContent=$('tab-'+mode).lastElementChild.firstChild.textContent.trim();
+ $('mobile-game-label').textContent=mode==='puzzle'&&photo.id===plaza.id?'Puzle':$('tab-'+mode).lastElementChild.firstChild.textContent.trim();
  showMobileNav(mobileLayout.matches&&gameMenu.getBoundingClientRect().bottom<=0);
 }
 let mobileNavQueued=false;
@@ -175,6 +179,24 @@ $('expand-puzzle').addEventListener('click',e=>{
 $('close-puzzle-zoom').addEventListener('click',()=>zoomDialog.close());
 zoomDialog.addEventListener('close',()=>{puzzleHome.append(puzzlePlay);$('expand-puzzle').hidden=false;});
 document.querySelectorAll('dialog').forEach(d=>{d.querySelectorAll('.dialog-close,.dialog-done').forEach(b=>b.addEventListener('click',()=>d.close()));d.addEventListener('close',()=>dialogTriggers.get(d)?.focus());d.addEventListener('click',e=>{if(e.target===d){const rect=d.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)d.close();}});});
+const holiday=initHoliday({
+  openDialog, say, sync:syncGames, lastSoup:stored.christmasSoup,
+  words:()=>({theme,found,wordStates,difficulty}),
+  photo:()=>({photo,puzzle,selected,size}),
+  pick(index){selected=index;paintPuzzle();},
+  clearLetter(){wordFirst=hintCell=null;clearTimeout(hintTimer);paintWords();adaptWordList();},
+  selectSoup(soup){syncGames();save();theme=soup;loadWords();renderThemes();save();say('');},
+  openGame(game,soup){
+    if(game==='words')this.selectSoup(soup);
+    if(game==='quiz')quiz.openChristmas();
+    if(game==='puzzle'){
+      syncGames();save();photo=plaza;loadPuzzle();renderPhotos();save();
+    }
+    switchMode(game);
+    if(mobileLayout.matches)showMobileNav(true);
+    queueMobileNav();
+  }
+});
 loadWords();loadPuzzle();renderThemes();renderPhotos();const quiz=initQuiz(),letters=initLetters(),domino=initDomino(openDialog),chess=initChess(openDialog),tute=mountCardGame($('tute-view'),{kind:'tute',storagePrefix:'regalo-chuchi-'}),mus=mountCardGame($('mus-view'),{kind:'mus',storagePrefix:'regalo-chuchi-'});mountSpecialGame($('sudoku-view'),{person:'chuchi',storagePrefix:'regalo-chuchi',game:'sudoku'});switchMode(mode);updateMobileNav();
 initOffline();
 initSharing(openDialog);
